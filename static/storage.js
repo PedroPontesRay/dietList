@@ -24,7 +24,7 @@ function saveData(key, value) {
 
 // Configurações gerais: modos, aba aberta e dia de treino selecionado
 const settings = Object.assign(
-    { econ: false, treino: false, tab: 'resumo', wday: 'd1' },
+    { econ: false, treino: false, tab: 'resumo', wday: 't1' },
     loadData('cut:settings', {})
 );
 

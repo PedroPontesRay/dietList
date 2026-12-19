@@ -12,6 +12,12 @@
     const panels = document.querySelectorAll('.day-panel');
     const workoutDone = document.getElementById('workoutDone');
 
+    // Treino salvo que não existe mais (ex.: ficha antiga "d1"): volta para o primeiro
+    if (!document.querySelector('.day-panel[data-day="' + settings.wday + '"]')) {
+        settings.wday = panels[0].dataset.day;
+        saveSettings();
+    }
+
     function render() {
         dayButtons.forEach(button => button.setAttribute('aria-pressed', button.dataset.day === settings.wday));
 
@@ -45,7 +51,10 @@
 
     panels.forEach(panel => {
         panel.querySelectorAll('.exercise').forEach((exercise, i) => {
-            exercise.addEventListener('click', () => {
+            exercise.addEventListener('click', event => {
+                // Clique nos campos de peso (static/pesos.js) ou no botão de descanso
+                // (static/cronometro.js) não marca o exercício
+                if (event.target.closest('.weights, .rest-button')) return;
                 const marked = day.ex[panel.dataset.day] = day.ex[panel.dataset.day] || [];
                 marked[i] = !marked[i];
                 saveDay();

@@ -604,8 +604,8 @@
         <!-- Treino (static/treino.js) -->
         <section class="tab" id="tab-treino">
             <div class="section-title">
-                <h2>Treino · PPL + Upper/Lower</h2>
-                <p>5 dias de musculação + 1 descanso ativo</p>
+                <h2>Treino · Definição</h2>
+                <p>Ficha atual: 5 treinos (Peito, Braços, Pernas, Costas, Ombro) · cargas de referência</p>
             </div>
 
             <div class="alert treino-only">
@@ -613,78 +613,142 @@
                 <div><b>Termogênico:</b> 30–45 min antes de começar. Lembre da creatina hoje também.</div>
             </div>
 
-            <!-- Seletor de dias: data-day liga o botão ao .day-panel de mesmo data-day -->
+            <!-- Seletor de treinos: data-day liga o botão ao .day-panel de mesmo data-day -->
             <div class="days">
-                <button data-day="d1"><b>Dia 1</b><span>Push</span></button>
-                <button data-day="d2"><b>Dia 2</b><span>Pull</span></button>
-                <button data-day="d3"><b>Dia 3</b><span>Legs</span></button>
-                <button data-day="d4"><b>Dia 4</b><span>Descanso ativo</span></button>
-                <button data-day="d5"><b>Dia 5</b><span>Upper</span></button>
-                <button data-day="d6"><b>Dia 6</b><span>Lower</span></button>
+                <button data-day="t1"><b>Treino 1</b><span>Peito</span></button>
+                <button data-day="t2"><b>Treino 2</b><span>Braços</span></button>
+                <button data-day="t3"><b>Treino 3</b><span>Pernas</span></button>
+                <button data-day="t4"><b>Treino 4</b><span>Costas</span></button>
+                <button data-day="t5"><b>Treino 5</b><span>Ombro</span></button>
             </div>
 
+            <!-- Atalhos do cronômetro de descanso (static/cronometro.js) -->
+            <div class="rest-shortcuts">
+                <span class="small muted">⏱ Descanso:</span>
+                <button class="btn" data-rest="30">30s</button>
+                <button class="btn" data-rest="45">45s</button>
+                <button class="btn" data-rest="60">60s</button>
+                <button class="btn" data-rest="90">90s</button>
+            </div>
+
+            <!-- Exercícios: <div class="exercise"> (marcável). Exercícios combinados (bi-set) ficam dentro de
+                 <div class="combo"> com a letra A/B. Carga e descanso vão em .exercise-details.
+                 Os campos de peso por série são criados por static/pesos.js a partir de .exercise-sets -->
             <div class="card">
-                <!-- Dia 1 — Push -->
-                <div class="day-panel" data-day="d1">
-                    <div class="day-header"><h3>Dia 1 — Push</h3><span class="day-count small muted num"></span></div>
+                <!-- Treino 1 — Peito -->
+                <div class="day-panel" data-day="t1">
+                    <div class="day-header"><h3>Treino 1 — Peito</h3><span class="day-count small muted num"></span></div>
                     <div class="progress day-progress"><i></i></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Supino reto / inclinado</span><span class="exercise-sets">4×6–8</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Desenvolvimento</span><span class="exercise-sets">3×8–10</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Crucifixo / Peck deck</span><span class="exercise-sets">3×10–12</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Elevação lateral</span><span class="exercise-sets">4×12–15</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Tríceps</span><span class="exercise-sets">3×10–12</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Supino Máquina (Pegada Pronada)</span><span class="exercise-details">45 kg · descanso 45s</span></span><span class="exercise-sets">3×15</span></div>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Supino Reto com Halteres</span><span class="exercise-details">20 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Crucifixo com Halteres</span><span class="exercise-details">20 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                    </div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Supino Inclinado Smith</span><span class="exercise-details">60 kg</span></span><span class="exercise-sets">4×21 (7/7/7)</span></div>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Crossover Polia Baixa</span><span class="exercise-details">12,5 kg · descanso 40s</span></span><span class="exercise-sets">4×12</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Elevação Frontal com Anilha</span><span class="exercise-details">14 kg · descanso 60s</span></span><span class="exercise-sets">4×8</span></div>
+                    </div>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Supino Declinado com Halteres</span><span class="exercise-details">12 kg · descanso 40s</span></span><span class="exercise-sets">3×12</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Abdominal Supra Banco Declinado</span><span class="exercise-details">peso corporal · descanso 40s</span></span><span class="exercise-sets">3×12</span></div>
+                    </div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Elevação Frontal Unilateral na Polia (Pegada Neutra)</span><span class="exercise-details">10 kg · descanso 40s</span></span><span class="exercise-sets">3×12</span></div>
                 </div>
 
-                <!-- Dia 2 — Pull -->
-                <div class="day-panel" data-day="d2">
-                    <div class="day-header"><h3>Dia 2 — Pull</h3><span class="day-count small muted num"></span></div>
+                <!-- Treino 2 — Braços -->
+                <div class="day-panel" data-day="t2">
+                    <div class="day-header"><h3>Treino 2 — Braços</h3><span class="day-count small muted num"></span></div>
                     <div class="progress day-progress"><i></i></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Puxada alta</span><span class="exercise-sets">4×8–10</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Remada baixa / curvada</span><span class="exercise-sets">4×8–10</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Remada unilateral</span><span class="exercise-sets">3×10–12</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Face pull / Crucifixo inverso</span><span class="exercise-sets">3×12–15</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Rosca direta</span><span class="exercise-sets">3×10–12</span></div>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Rosca Direta Barra W</span><span class="exercise-details">30 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Rosca Inversa Barra W</span><span class="exercise-details">30 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                    </div>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Tríceps Invertido na Polia com Barra</span><span class="exercise-details">21 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Rosca Direta na Polia (Barra Reta)</span><span class="exercise-details">21 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                    </div>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Tríceps na Polia com Corda</span><span class="exercise-details">35 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Rosca Martelo com Halteres</span><span class="exercise-details">14 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                    </div>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Tríceps Testa Unilateral na Polia</span><span class="exercise-details">32,5 kg · descanso 40s</span></span><span class="exercise-sets">3×12</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Tríceps Cruzado no Cross</span><span class="exercise-details">32,5 kg · descanso 40s</span></span><span class="exercise-sets">3×12</span></div>
+                    </div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Rosca Scott Máquina</span><span class="exercise-details">30 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
                 </div>
 
-                <!-- Dia 3 — Legs -->
-                <div class="day-panel" data-day="d3">
-                    <div class="day-header"><h3>Dia 3 — Legs</h3><span class="day-count small muted num"></span></div>
+                <!-- Treino 3 — Pernas -->
+                <div class="day-panel" data-day="t3">
+                    <div class="day-header"><h3>Treino 3 — Pernas</h3><span class="day-count small muted num"></span></div>
                     <div class="progress day-progress"><i></i></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Agachamento / Leg press</span><span class="exercise-sets">4×8–10</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Flexora</span><span class="exercise-sets">4×10–12</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Extensora</span><span class="exercise-sets">3×12–15</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Panturrilha</span><span class="exercise-sets">4×12–15</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Prancha / Infra</span><span class="exercise-sets">3×</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Abdução de Quadril Máquina</span><span class="exercise-details">87,5 kg · descanso 40s</span></span><span class="exercise-sets">3×12</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Abdução de Quadril na Polia Baixa Unilateral</span><span class="exercise-details">10 kg · descanso 40s</span></span><span class="exercise-sets">3×12</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Leg Press Horizontal Unilateral</span><span class="exercise-details">50 kg · descanso 45s</span></span><span class="exercise-sets">3×15</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Hack</span><span class="exercise-details">100 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Cadeira Extensora</span><span class="exercise-details">65 kg · descanso 40s</span></span><span class="exercise-sets">4×12</span></div>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Agachamento Sumô no Step com Halteres</span><span class="exercise-details">20 kg · descanso 40s</span></span><span class="exercise-sets">4×12</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Stiff Sumô com Barra</span><span class="exercise-details">30 kg · descanso 40s</span></span><span class="exercise-sets">4×12</span></div>
+                    </div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Cadeira Flexora</span><span class="exercise-details">58 kg · descanso 40s</span></span><span class="exercise-sets">4×12</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Panturrilha Unilateral</span><span class="exercise-details">peso corporal · descanso 45s</span></span><span class="exercise-sets">3×15</span></div>
                 </div>
 
-                <!-- Dia 4 — Descanso ativo -->
-                <div class="day-panel" data-day="d4">
-                    <div class="day-header"><h3>Dia 4 — Descanso ativo</h3><span class="day-count small muted num"></span></div>
+                <!-- Treino 4 — Costas -->
+                <div class="day-panel" data-day="t4">
+                    <div class="day-header"><h3>Treino 4 — Costas</h3><span class="day-count small muted num"></span></div>
                     <div class="progress day-progress"><i></i></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Caminhada rápida (opcional)</span><span class="exercise-sets">30–40 min</span></div>
-                    <p class="small muted rest-note">Dia de recuperação: priorize sono, água e a creatina. Sem termogênico.</p>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Puxada Aberta Barra Reta</span><span class="exercise-details">61 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Puxada Fechada Barra Reta</span><span class="exercise-details">68 kg · descanso 40s</span></span><span class="exercise-sets">3×10</span></div>
+                    </div>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Remada Baixa Triângulo</span><span class="exercise-details">confira no app</span></span><span class="exercise-sets">—</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Remada Baixa Pegada Anatômica Média</span><span class="exercise-details">88 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                    </div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Puxada Articulada Pronada</span><span class="exercise-details">60 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Remada Baixa na Polia Baixa (Pegada Supinada)</span><span class="exercise-details">46 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Rosca Direta na Polia (Barra Reta)</span><span class="exercise-details">46 kg · descanso 40s</span></span><span class="exercise-sets">3×10</span></div>
+                    </div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Pullover com Halteres</span><span class="exercise-details">32 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
                 </div>
 
-                <!-- Dia 5 — Upper -->
-                <div class="day-panel" data-day="d5">
-                    <div class="day-header"><h3>Dia 5 — Upper</h3><span class="day-count small muted num"></span></div>
+                <!-- Treino 5 — Ombro -->
+                <div class="day-panel" data-day="t5">
+                    <div class="day-header"><h3>Treino 5 — Ombro</h3><span class="day-count small muted num"></span></div>
                     <div class="progress day-progress"><i></i></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Supino inclinado</span><span class="exercise-sets">3×8–10</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Puxada aberta / Barra fixa</span><span class="exercise-sets">3×8–10</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Remada máquina</span><span class="exercise-sets">3×10–12</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Elevação lateral</span><span class="exercise-sets">3×12–15</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Bi-set Bíceps + Tríceps</span><span class="exercise-sets">3×10–12</span></div>
-                </div>
-
-                <!-- Dia 6 — Lower -->
-                <div class="day-panel" data-day="d6">
-                    <div class="day-header"><h3>Dia 6 — Lower</h3><span class="day-count small muted num"></span></div>
-                    <div class="progress day-progress"><i></i></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Stiff / RDL</span><span class="exercise-sets">4×8–10</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Búlgaro / Afundo</span><span class="exercise-sets">3×10 cada</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Extensora / Leg press</span><span class="exercise-sets">3×12</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Panturrilha</span><span class="exercise-sets">4×15</span></div>
-                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Abdominal supra</span><span class="exercise-sets">3×15–20</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Crucifixo Inverso Máquina</span><span class="exercise-details">40 kg · descanso 40s</span></span><span class="exercise-sets">3×12</span></div>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Crucifixo Inverso Sentado</span><span class="exercise-details">14 kg · descanso 40s</span></span><span class="exercise-sets">3×12</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Elevação Frontal Banco Inclinado</span><span class="exercise-details">14 kg · descanso 40s</span></span><span class="exercise-sets">3×12</span></div>
+                    </div>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Desenvolvimento com Halteres Sentado</span><span class="exercise-details">26 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Desenvolvimento Sentado com Barra Reta</span><span class="exercise-details">30 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                    </div>
+                    <div class="combo">
+                        <div class="combo-title">Exercícios combinados · alterne A e B</div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">A</span>Elevação Lateral com Halteres</span><span class="exercise-details">12 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                        <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name"><span class="combo-letter">B</span>Elevação Frontal com Halteres</span><span class="exercise-details">12 kg · descanso 40s</span></span><span class="exercise-sets">4×10</span></div>
+                    </div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Elevação Lateral na Polia com Triângulo</span><span class="exercise-details">6,25 kg · descanso 40s</span></span><span class="exercise-sets">3×10</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-info"><span class="exercise-name">Encolhimento de Ombros no Smith pelas Costas</span><span class="exercise-details">56 kg · descanso 45s</span></span><span class="exercise-sets">3×15</span></div>
                 </div>
 
                 <button class="btn btn-block workout-done" id="workoutDone">Marcar treino de hoje como feito</button>
@@ -704,6 +768,20 @@
         </section>
     </main>
 
+    <!-- Cronômetro de descanso: barra fixa acima da navegação (static/cronometro.js) -->
+    <div class="rest-timer" id="restTimer" hidden>
+        <div class="rest-timer-header">
+            <span class="rest-timer-label" id="restLabel">Descanso</span>
+            <span class="rest-timer-time num" id="restTime">0:00</span>
+        </div>
+        <div class="progress rest-timer-progress"><i id="restBar"></i></div>
+        <div class="rest-timer-buttons">
+            <button class="btn" data-rest-add="-15">−15s</button>
+            <button class="btn" data-rest-add="15">+15s</button>
+            <button class="btn btn-ghost" id="restClose">Fechar</button>
+        </div>
+    </div>
+
     <!-- Rodapé -->
     <footer>
         <p>Valores estimados para orientação geral. Ajuste com acompanhamento de nutricionista/médico se necessário.</p>
@@ -715,6 +793,8 @@
     <script src="static/calculadora.js"></script>
     <script src="static/compras.js"></script>
     <script src="static/treino.js"></script>
+    <script src="static/pesos.js"></script>
+    <script src="static/cronometro.js"></script>
     <script src="static/scripts.js"></script>
 </body>
 
