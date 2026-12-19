@@ -1,0 +1,1272 @@
+:root {
+    /* Fundo e superfícies */
+    --background-color: #0F1115;
+    --card-background: #171A21;
+    --card-background-2: #1D212A;
+    --line-color: #272C37;
+
+    /* Textos */
+    --text-color: #E7E9EE;
+    --muted-color: #98A1B0;
+    --dim-color: #6B7384;
+
+    /* Acento verde-esmeralda (metas, botões principais) */
+    --accent-color: #10B981;
+    --accent-soft: rgba(16, 185, 129, 0.14);
+    --accent-line: rgba(16, 185, 129, 0.35);
+    --accent-text-dark: #04140E;
+
+    /* Âmbar para alertas (termogênico, avisos) */
+    --warn-color: #F59E0B;
+    --warn-soft: rgba(245, 158, 11, 0.12);
+    --warn-line: rgba(245, 158, 11, 0.35);
+    --warn-text: #FCD9A0;
+
+    /* Vermelho só para ações destrutivas (resetar lista) */
+    --danger-soft: rgba(239, 68, 68, 0.12);
+    --danger-line: rgba(239, 68, 68, 0.35);
+    --danger-text: #FCA5A5;
+
+    --radius: 14px;
+    /* Altura da navegação inferior no celular */
+    --nav-height: 64px;
+    --font-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    margin: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+body {
+    font: 15px/1.5 var(--font-base);
+    min-height: 100vh;
+    /* Espaço para a navegação fixa no rodapé (e a barra do iPhone) */
+    padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 16px);
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 20px;
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: 16px;
+}
+
+p {
+    margin: 0;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+input,
+select {
+    font: inherit;
+    color: var(--text-color);
+}
+
+/* Utilitários de texto */
+.muted { color: var(--muted-color); }
+.dim { color: var(--dim-color); }
+.small { font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ---------- Modos (classes no body, aplicadas em static/scripts.js) ---------- */
+/* .treino-only  → só aparece com "Dia de Treino" ligado
+   .econ-only    → só aparece com "Modo Econômico" ligado
+   .so-normal    → some no Modo Econômico (ex.: whey na lista de compras)
+   .so-econ      → só aparece no Modo Econômico */
+body:not(.modo-treino) .treino-only,
+body:not(.modo-econ) .econ-only,
+body.modo-econ .so-normal,
+body:not(.modo-econ) .so-econ {
+    display: none !important;
+}
+
+/*Header*/
+/* Estilos gerais do header */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background-color: rgba(15, 17, 21, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line-color);
+}
+
+/* Container do header */
+.container-header {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo + título à esquerda */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand h1 {
+    font-size: 17px;
+}
+
+.brand-subtitle {
+    font-size: 12px;
+    color: var(--muted-color);
+}
+
+.logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    display: grid;
+    place-items: center;
+    color: var(--accent-color);
+}
+
+/* Botões de modo (Econômico / Dia de Treino) à direita */
+.modes {
+    display: flex;
+    gap: 8px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-color);
+    background-color: var(--card-background);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted-color);
+    transition: 0.15s;
+}
+
+.chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--dim-color);
+}
+
+.chip[aria-pressed="true"] {
+    color: var(--text-color);
+    border-color: var(--accent-line);
+    background-color: var(--accent-soft);
+}
+
+.chip[aria-pressed="true"] .chip-dot {
+    background-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+/* "Dia de Treino" ligado fica âmbar, porque é um modo de alerta */
+.chip-warn[aria-pressed="true"] {
+    border-color: var(--warn-line);
+    background-color: var(--warn-soft);
+}
+
+.chip-warn[aria-pressed="true"] .chip-dot {
+    background-color: var(--warn-color);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+}
+/*End Header*/
+
+/*Navegação*/
+/* No celular: barra fixa no rodapé, fácil de alcançar com o polegar */
+nav.tabs {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    background-color: rgba(19, 22, 28, 0.97);
+    border-top: 1px solid var(--line-color);
+    padding-bottom: env(safe-area-inset-bottom);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.tabs-inner {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    max-width: 980px;
+    height: var(--nav-height);
+    margin: 0 auto;
+}
+
+nav.tabs button {
+    background: none;
+    border: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 0 2px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--dim-color);
+}
+
+nav.tabs button svg {
+    width: 22px;
+    height: 22px;
+}
+
+nav.tabs button[aria-selected="true"] {
+    color: var(--accent-color);
+}
+
+/* No computador: vira abas no topo, logo abaixo do header */
+@media (min-width: 900px) {
+    body {
+        padding-bottom: 32px;
+    }
+
+    nav.tabs {
+        position: sticky;
+        top: 59px;
+        bottom: auto;
+        border-top: 0;
+        border-bottom: 1px solid var(--line-color);
+        background-color: rgba(15, 17, 21, 0.92);
+    }
+
+    .tabs-inner {
+        display: flex;
+        gap: 4px;
+        height: auto;
+        padding: 0 16px;
+    }
+
+    nav.tabs button {
+        flex-direction: row;
+        gap: 8px;
+        padding: 12px 14px;
+        font-size: 14px;
+        border-bottom: 2px solid transparent;
+    }
+
+    nav.tabs button svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    nav.tabs button[aria-selected="true"] {
+        border-bottom-color: var(--accent-color);
+    }
+}
+/*End Navegação*/
+
+/*Layout geral*/
+main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+/* Só a aba ativa aparece (static/scripts.js troca a classe .active) */
+section.tab {
+    display: none;
+    animation: tab-fade 0.2s ease;
+}
+
+section.tab.active {
+    display: block;
+}
+
+@keyframes tab-fade {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Título de cada aba */
+.section-title {
+    margin: 6px 0 14px;
+}
+
+.section-title p {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--muted-color);
+}
+
+.card {
+    background-color: var(--card-background);
+    border: 1px solid var(--line-color);
+    border-radius: var(--radius);
+    padding: 16px;
+}
+
+/* Card solto (fora de grid) logo abaixo de outro */
+.card-spaced {
+    margin-top: 12px;
+}
+
+.stack {
+    display: grid;
+    gap: 12px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+@media (min-width: 700px) {
+    .grid-2 {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Avisos: âmbar por padrão (alerta), verde com .alert-ok */
+.alert {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--warn-line);
+    background-color: var(--warn-soft);
+    color: var(--warn-text);
+    font-size: 14px;
+}
+
+.alert svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    color: var(--warn-color);
+}
+
+.alert b {
+    color: var(--warn-color);
+}
+
+.alert-ok {
+    border-color: var(--accent-line);
+    background-color: var(--accent-soft);
+    color: #B5EBD6;
+}
+
+.alert-ok svg,
+.alert-ok b {
+    color: var(--accent-color);
+}
+
+/* Botões */
+.btn {
+    border: 1px solid var(--line-color);
+    background-color: var(--card-background);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    font-weight: 650;
+    transition: 0.15s;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--accent-text-dark);
+}
+
+.btn-ghost {
+    background-color: transparent;
+}
+
+.btn-danger {
+    color: var(--danger-text);
+    border-color: var(--danger-line);
+    background-color: var(--danger-soft);
+}
+
+.btn-block {
+    width: 100%;
+    padding: 12px;
+}
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+/* Barra de progresso: a largura do <i> é definida pelo JS */
+.progress {
+    height: 10px;
+    border-radius: 999px;
+    background-color: var(--card-background-2);
+    border: 1px solid var(--line-color);
+    overflow: hidden;
+}
+
+.progress > i {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+.progress-water > i {
+    background: linear-gradient(90deg, #0EA5E9, var(--accent-color));
+}
+
+/* Caixinha de "feito" usada no checklist, na lista de compras e no treino */
+.box {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--dim-color);
+    display: grid;
+    place-items: center;
+    transition: 0.15s;
+}
+
+.box svg {
+    width: 13px;
+    height: 13px;
+    opacity: 0;
+    color: var(--accent-text-dark);
+}
+
+.done .box {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.done .box svg {
+    opacity: 1;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 8px;
+    border: 1px solid var(--line-color);
+    background-color: var(--card-background-2);
+    font-size: 12px;
+    color: var(--muted-color);
+}
+
+.tag svg {
+    width: 13px;
+    height: 13px;
+}
+
+.badge {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.badge-ok {
+    background-color: var(--accent-soft);
+    color: var(--accent-color);
+    border: 1px solid var(--accent-line);
+}
+
+.badge-warn {
+    background-color: var(--warn-soft);
+    color: var(--warn-color);
+    border: 1px solid var(--warn-line);
+}
+
+.badge-bad {
+    background-color: var(--danger-soft);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-line);
+}
+
+.icon-box {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    color: var(--accent-color);
+}
+
+.icon-box svg {
+    width: 22px;
+    height: 22px;
+}
+
+.icon-box-warn {
+    background-color: var(--warn-soft);
+    border-color: var(--warn-line);
+    color: var(--warn-color);
+}
+/*End Layout geral*/
+
+/*Resumo*/
+/* Cards de metas: 2 colunas no celular (calorias ocupa a linha toda), 5 no computador */
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+@media (min-width: 700px) {
+    .kpis {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}
+
+.kpi {
+    background-color: var(--card-background);
+    border: 1px solid var(--line-color);
+    border-radius: var(--radius);
+    padding: 14px;
+}
+
+.kpi-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-color);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.kpi-value {
+    margin-top: 4px;
+    font-size: 22px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+}
+
+.kpi-value small {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted-color);
+}
+
+.kpi-hint {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--dim-color);
+}
+
+.kpi-main {
+    grid-column: 1 / -1;
+    border-color: var(--accent-line);
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), var(--card-background) 60%);
+}
+
+.kpi-main .kpi-value {
+    color: var(--accent-color);
+}
+
+@media (min-width: 700px) {
+    .kpi-main {
+        grid-column: auto;
+    }
+}
+
+/* Cabeçalho do checklist com a porcentagem do dia */
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 8px;
+}
+
+.progress-percent {
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+}
+
+.checks {
+    display: grid;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    text-align: left;
+    background-color: var(--card-background-2);
+    border: 1px solid var(--line-color);
+    border-radius: 12px;
+    transition: 0.15s;
+}
+
+.check .box {
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+}
+
+.check-text {
+    flex: 1;
+    font-weight: 600;
+}
+
+.check-text span {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted-color);
+}
+
+.check.done {
+    border-color: var(--accent-line);
+    background-color: var(--accent-soft);
+}
+
+/* Água */
+.water {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    background-color: var(--card-background-2);
+    border: 1px solid var(--line-color);
+}
+
+.water-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.water-amount {
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.reset-day {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 12px;
+}
+/*End Resumo*/
+
+/*Dieta*/
+.meal.done {
+    border-color: var(--accent-line);
+}
+
+.meal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.meal-kcal {
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-line);
+    background-color: var(--accent-soft);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-color);
+    white-space: nowrap;
+}
+
+.meal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+/* Lista de alimentos com bolinha verde */
+.items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+}
+
+.items li {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14.5px;
+}
+
+.items li::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: 8px;
+    border-radius: 50%;
+    background-color: var(--accent-color);
+}
+
+/* Opções do café da tarde: a sugerida pelo modo atual fica destacada */
+.meal-option {
+    margin-top: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-color);
+    border-radius: 12px;
+    background-color: var(--card-background-2);
+    opacity: 0.55;
+    transition: 0.15s;
+}
+
+.meal-option-title {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted-color);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.meal-option-suggested {
+    display: none;
+}
+
+body:not(.modo-econ) .meal-option[data-option="whey"],
+body.modo-econ .meal-option[data-option="econ"] {
+    opacity: 1;
+    border-color: var(--accent-line);
+    background-color: var(--accent-soft);
+}
+
+body:not(.modo-econ) .meal-option[data-option="whey"] .meal-option-title,
+body.modo-econ .meal-option[data-option="econ"] .meal-option-title {
+    color: var(--accent-color);
+}
+
+body:not(.modo-econ) .meal-option[data-option="whey"] .meal-option-suggested,
+body.modo-econ .meal-option[data-option="econ"] .meal-option-suggested {
+    display: inline;
+}
+
+/* Nota do café da manhã: discreta normalmente, alerta âmbar no Dia de Treino */
+.meal-note {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--dim-color);
+}
+
+.modo-treino .meal-note {
+    color: var(--warn-text);
+}
+
+.modo-treino .meal-note::before {
+    content: "⚠ ";
+}
+
+.meal-tip {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-left: 3px solid var(--accent-color);
+    border-radius: 0 10px 10px 0;
+    background-color: var(--card-background-2);
+    font-size: 13.5px;
+    color: var(--muted-color);
+}
+
+.meal-tip b {
+    color: var(--text-color);
+}
+
+/* Botão "Marcar como feita": verde até ser marcado */
+.meal-button {
+    margin-top: 12px;
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--accent-text-dark);
+}
+
+.meal.done .meal-button {
+    background-color: var(--card-background);
+    border-color: var(--line-color);
+    color: var(--text-color);
+}
+/*End Dieta*/
+
+/*Suplementos*/
+.supp-header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.supp-details {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 12px;
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+.supp-details dt {
+    color: var(--muted-color);
+}
+
+.supp-details dd {
+    margin: 0;
+}
+/*End Suplementos*/
+
+/*Equivalências e calculadora*/
+/* Tabelas roláveis na horizontal no celular */
+.table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--line-color);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    min-width: 480px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    padding: 10px 12px;
+    text-align: left;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--line-color);
+}
+
+th {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted-color);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background-color: var(--card-background-2);
+}
+
+tr:last-child td {
+    border-bottom: 0;
+}
+
+td.highlight {
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.table-subtitle {
+    margin: 4px 0 12px;
+    font-size: 13px;
+    color: var(--muted-color);
+}
+
+.table-title-spaced {
+    margin-top: 18px;
+}
+
+/* Formulário da calculadora */
+.form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+}
+
+.field-full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted-color);
+}
+
+/* font-size 16px evita o zoom automático do iPhone ao focar o campo */
+.field input {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 16px;
+    background-color: var(--card-background-2);
+    border: 1px solid var(--line-color);
+    border-radius: 10px;
+    outline: none;
+}
+
+.field input:focus {
+    border-color: var(--accent-color);
+}
+
+/* Botões Baixa / Normal / Alta */
+.segmented {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.segmented button {
+    padding: 10px 6px;
+    font-size: 14px;
+    font-weight: 650;
+    color: var(--muted-color);
+    background-color: var(--card-background-2);
+    border: 1px solid var(--line-color);
+    border-radius: 10px;
+}
+
+.segmented button[aria-pressed="true"] {
+    color: var(--text-color);
+    border-color: var(--accent-color);
+    background-color: var(--accent-soft);
+}
+
+/* Resultado (montado em static/calculadora.js) */
+.result {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid var(--line-color);
+    background-color: var(--card-background-2);
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 10px 0;
+}
+
+.result-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted-color);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.result-value {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.result-value-accent {
+    color: var(--accent-color);
+}
+
+.result-action {
+    font-size: 14.5px;
+}
+
+.result-ranges {
+    margin-top: 8px;
+}
+/*End Equivalências e calculadora*/
+
+/*Compras*/
+.shop-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+/* Alternador Com Whey / Econômico (é o mesmo Modo Econômico do header) */
+.toggle {
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 3px;
+    border: 1px solid var(--line-color);
+    border-radius: 12px;
+    background-color: var(--card-background);
+}
+
+.toggle button {
+    border: 0;
+    background: none;
+    padding: 8px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--muted-color);
+}
+
+.toggle button[aria-pressed="true"] {
+    background-color: var(--accent-color);
+    color: var(--accent-text-dark);
+}
+
+.shop-counter {
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.shop-progress {
+    margin-bottom: 6px;
+}
+
+.sector {
+    margin-top: 14px;
+}
+
+.sector h3 {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 0 8px 2px;
+    font-size: 13px;
+    color: var(--muted-color);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.shop-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 6px;
+    padding: 12px;
+    background-color: var(--card-background);
+    border: 1px solid var(--line-color);
+    border-radius: 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* O checkbox real fica escondido; a .box desenha o visual */
+.shop-item input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.shop-item .box {
+    margin-top: 1px;
+}
+
+.shop-name {
+    font-weight: 650;
+}
+
+.shop-qty {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--accent-color);
+}
+
+.shop-desc {
+    font-size: 12.5px;
+    color: var(--muted-color);
+}
+
+.shop-item.done {
+    opacity: 0.55;
+}
+
+.shop-item.done .shop-name {
+    text-decoration: line-through;
+}
+
+/* Item que vira opcional no Modo Econômico (ex.: iogurte) */
+.modo-econ .opcional-econ .shop-name::after {
+    content: "opcional";
+    margin-left: 8px;
+    padding: 1px 6px;
+    border: 1px solid var(--warn-line);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--warn-color);
+    vertical-align: 2px;
+}
+
+.shop-reset {
+    margin-top: 14px;
+}
+/*End Compras*/
+
+/*Treino*/
+/* Seletor de dias: rola na horizontal no celular, sem barra visível */
+.days {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    margin-bottom: 12px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+}
+
+.days::-webkit-scrollbar {
+    display: none;
+}
+
+.days button {
+    flex: none;
+    min-width: 92px;
+    padding: 8px 12px;
+    text-align: left;
+    border: 1px solid var(--line-color);
+    border-radius: 12px;
+    background-color: var(--card-background);
+}
+
+.days button b {
+    display: block;
+    font-size: 13px;
+}
+
+.days button span {
+    font-size: 12px;
+    color: var(--muted-color);
+}
+
+.days button[aria-pressed="true"] {
+    border-color: var(--accent-color);
+    background-color: var(--accent-soft);
+}
+
+.days button[aria-pressed="true"] span {
+    color: var(--accent-color);
+}
+
+/* Só o dia selecionado aparece (static/treino.js troca a classe .active) */
+.day-panel {
+    display: none;
+}
+
+.day-panel.active {
+    display: block;
+}
+
+.day-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.day-progress {
+    margin-bottom: 6px;
+}
+
+.exercise {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line-color);
+    cursor: pointer;
+    user-select: none;
+}
+
+.exercise:last-of-type {
+    border-bottom: 0;
+}
+
+.exercise-name {
+    flex: 1;
+    font-weight: 600;
+}
+
+.exercise-sets {
+    padding: 3px 9px;
+    border-radius: 8px;
+    background-color: var(--accent-soft);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent-color);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.exercise.done .exercise-name {
+    color: var(--muted-color);
+    text-decoration: line-through;
+}
+
+.rest-note {
+    margin-top: 10px;
+}
+
+.workout-done {
+    margin-top: 14px;
+}
+
+.cardio {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+/*End Treino*/
+
+/*Rodapé*/
+footer {
+    max-width: 980px;
+    margin: 8px auto 0;
+    padding: 0 16px;
+    font-size: 12px;
+    color: var(--dim-color);
+}
+/*End Rodapé*/

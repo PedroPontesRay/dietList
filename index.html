@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0F1115">
+    <title>Plano de Cutting</title>
+    <link rel="stylesheet" href="static/style.css">
+</head>
+
+<body>
+    <!-- Ícones (SVG inline, sem dependência externa): use <svg><use href="#i-nome"/></svg> -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+        <symbol id="i-food" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2.5 1-4 3.5-4 7v4h4"/></symbol>
+        <symbol id="i-pill" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M10.5 20.5a4.95 4.95 0 0 1-7-7l10-10a4.95 4.95 0 0 1 7 7zM8.5 8.5l7 7"/></symbol>
+        <symbol id="i-swap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+        <symbol id="i-cart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2M10 21h.01M17 21h.01"/></symbol>
+        <symbol id="i-dumb" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></symbol>
+        <symbol id="i-warn" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
+        <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.4 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-2-.5-2.5-1.5M12 6.5v1.5M12 16v1.5"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+        <symbol id="i-flame" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 22c4 0 7-2.8 7-7 0-4.5-4-7-5-12-2 2-3 4-3 6-1-1-2-2-2-4-2 2-4 5.5-4 10 0 4.2 3 7 7 7z"/></symbol>
+        <symbol id="i-shake" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M7 8h10l-1.5 13h-7zM6 5h12v3H6zM10 2h4v3h-4z"/></symbol>
+    </svg>
+
+    <!-- Header -->
+    <header>
+        <div class="container-header">
+            <div class="brand">
+                <div class="logo"><svg width="18" height="18"><use href="#i-flame"/></svg></div>
+                <div>
+                    <h1>Plano de Cutting</h1>
+                    <div class="brand-subtitle" id="today"></div>
+                </div>
+            </div>
+            <!-- Modos globais (static/scripts.js) -->
+            <div class="modes">
+                <button class="chip" id="econToggle" aria-pressed="false" title="Destaca trocas sem whey (ovos e frango desfiado)">
+                    <span class="chip-dot"></span>Modo Econômico
+                </button>
+                <button class="chip chip-warn" id="treinoToggle" aria-pressed="false" title="Exibe alerta de timing do termogênico">
+                    <span class="chip-dot"></span>Dia de Treino
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegação: rodapé no celular, abas no topo no computador -->
+    <nav class="tabs" aria-label="Seções">
+        <div class="tabs-inner" role="tablist">
+            <button role="tab" data-tab="resumo"><svg><use href="#i-home"/></svg>Resumo</button>
+            <button role="tab" data-tab="dieta"><svg><use href="#i-food"/></svg>Dieta</button>
+            <button role="tab" data-tab="supl"><svg><use href="#i-pill"/></svg>Suplem.</button>
+            <button role="tab" data-tab="ajustes"><svg><use href="#i-swap"/></svg>Ajustes</button>
+            <button role="tab" data-tab="compras"><svg><use href="#i-cart"/></svg>Compras</button>
+            <button role="tab" data-tab="treino"><svg><use href="#i-dumb"/></svg>Treino</button>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Resumo -->
+        <section class="tab" id="tab-resumo">
+            <div class="section-title">
+                <h2>Resumo do dia</h2>
+                <p>26 anos · 88 kg inicial · 5x/semana + cardio · meta −0,5 a −0,8 kg/semana</p>
+            </div>
+
+            <div class="alert treino-only">
+                <svg><use href="#i-warn"/></svg>
+                <div><b>Dia de treino:</b> termogênico 30–45 min antes do treino/cardio, de preferência de manhã ou
+                    início da tarde. Se tomar perto do café da manhã, maneire no café para não exagerar na cafeína.</div>
+            </div>
+
+            <!-- Metas diárias -->
+            <div class="kpis">
+                <div class="kpi kpi-main">
+                    <div class="kpi-label">Calorias</div>
+                    <div class="kpi-value num">~2.200 <small>kcal</small></div>
+                    <div class="kpi-hint">déficit moderado</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-label">Proteína</div>
+                    <div class="kpi-value num">160–175 <small>g</small></div>
+                    <div class="kpi-hint">~1,8–2,0 g/kg</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-label">Carboidratos</div>
+                    <div class="kpi-value num">200–220 <small>g</small></div>
+                    <div class="kpi-hint">energia p/ treino</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-label">Gorduras</div>
+                    <div class="kpi-value num">60–70 <small>g</small></div>
+                    <div class="kpi-hint">hormônios e saciedade</div>
+                </div>
+                <div class="kpi">
+                    <div class="kpi-label">Creatina</div>
+                    <div class="kpi-value num">3–5 <small>g/dia</small></div>
+                    <div class="kpi-hint">todos os dias</div>
+                </div>
+            </div>
+
+            <!-- Checklist de hoje (static/checklist.js) -->
+            <div class="card">
+                <div class="progress-header">
+                    <div>
+                        <h3>Checklist de hoje</h3>
+                        <p class="small muted" id="progressText"></p>
+                    </div>
+                    <div class="progress-percent num" id="progressPercent">0%</div>
+                </div>
+                <div class="progress"><i id="progressBar"></i></div>
+
+                <div class="checks">
+                    <button class="check" data-check="meal:cafe">
+                        <span class="box"><svg><use href="#i-check"/></svg></span>
+                        <span class="check-text">Café da manhã<span>~480 kcal</span></span>
+                    </button>
+                    <button class="check" data-check="meal:almoco">
+                        <span class="box"><svg><use href="#i-check"/></svg></span>
+                        <span class="check-text">Almoço<span>~680 kcal</span></span>
+                    </button>
+                    <button class="check" data-check="meal:lanche">
+                        <span class="box"><svg><use href="#i-check"/></svg></span>
+                        <span class="check-text">Café da tarde<span>~440 kcal</span></span>
+                    </button>
+                    <button class="check" data-check="meal:jantar">
+                        <span class="box"><svg><use href="#i-check"/></svg></span>
+                        <span class="check-text">Jantar<span>~600 kcal</span></span>
+                    </button>
+                    <button class="check" data-check="creatina">
+                        <span class="box"><svg><use href="#i-check"/></svg></span>
+                        <span class="check-text">Creatina<span>3–5 g · inclusive em dias de descanso</span></span>
+                    </button>
+                    <button class="check treino-only" data-check="treino">
+                        <span class="box"><svg><use href="#i-check"/></svg></span>
+                        <span class="check-text">Treino feito<span>Musculação + cardio se programado</span></span>
+                    </button>
+                </div>
+
+                <!-- Água -->
+                <div class="water">
+                    <div class="water-row">
+                        <div>
+                            <div class="small muted">Água · meta 3–3,5 L</div>
+                            <div class="water-amount num" id="waterAmount">0,00 L</div>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn btn-ghost" data-water="-250">−250</button>
+                            <button class="btn" data-water="250">+250 ml</button>
+                            <button class="btn btn-primary" data-water="500">+500 ml</button>
+                        </div>
+                    </div>
+                    <div class="progress progress-water"><i id="waterBar"></i></div>
+                </div>
+
+                <div class="reset-day">
+                    <button class="btn btn-ghost small" id="resetDay">Zerar checklist de hoje</button>
+                </div>
+            </div>
+            <p class="small dim" style="margin-top:10px">O checklist reinicia automaticamente a cada novo dia.</p>
+        </section>
+
+        <!-- Dieta -->
+        <section class="tab" id="tab-dieta">
+            <div class="section-title">
+                <h2>Dieta · 4 refeições</h2>
+                <p>Total ≈ 2.200 kcal · comida barata, prática e rápida</p>
+            </div>
+
+            <div class="alert alert-ok econ-only">
+                <svg><use href="#i-coin"/></svg>
+                <div><b>Modo Econômico ativo:</b> o café da tarde usa a opção sem whey (pão + frango desfiado ou ovos cozidos).</div>
+            </div>
+
+            <!-- Cada refeição: data-meal liga o card ao checklist do Resumo (static/checklist.js) -->
+            <div class="grid-2">
+                <!-- Café da manhã -->
+                <article class="card meal" data-meal="cafe">
+                    <div class="meal-header">
+                        <h3>Café da manhã</h3>
+                        <span class="meal-kcal num">~480 kcal</span>
+                    </div>
+                    <div class="meal-meta">
+                        <span class="tag"><svg><use href="#i-clock"/></svg>10 min</span>
+                    </div>
+                    <ul class="items">
+                        <li>3 ovos mexidos</li>
+                        <li>2 fatias de pão de forma (ou 50 g de aveia)</li>
+                        <li>1 banana</li>
+                        <li>Café sem açúcar</li>
+                    </ul>
+                    <p class="meal-note">Se usar termogênico perto desse horário, maneire no café.</p>
+                    <div class="meal-tip"><b>Ovo é a proteína mais barata por grama.</b> Mexa em frigideira antiaderente
+                        com um fio d'água em vez de óleo.</div>
+                    <button class="btn btn-block meal-button">Marcar como feita</button>
+                </article>
+
+                <!-- Almoço -->
+                <article class="card meal" data-meal="almoco">
+                    <div class="meal-header">
+                        <h3>Almoço</h3>
+                        <span class="meal-kcal num">~680 kcal</span>
+                    </div>
+                    <div class="meal-meta">
+                        <span class="tag"><svg><use href="#i-clock"/></svg>15 min (com marmita pronta)</span>
+                    </div>
+                    <ul class="items">
+                        <li>180 g de peito de frango grelhado (ou patinho / moída magra)</li>
+                        <li>150 g de arroz cozido</li>
+                        <li>100 g de feijão</li>
+                        <li>Salada à vontade</li>
+                        <li>1 colher de chá de azeite (5 ml)</li>
+                    </ul>
+                    <div class="meal-tip"><b>Cozinhe arroz, feijão e frango 2x por semana</b> e porcione em potes — sai
+                        mais barato e elimina a desculpa da falta de tempo.</div>
+                    <button class="btn btn-block meal-button">Marcar como feita</button>
+                </article>
+
+                <!-- Café da tarde: a opção sugerida muda com o Modo Econômico (só CSS) -->
+                <article class="card meal" data-meal="lanche">
+                    <div class="meal-header">
+                        <h3>Café da tarde</h3>
+                        <span class="meal-kcal num">~440 kcal</span>
+                    </div>
+                    <div class="meal-meta">
+                        <span class="tag"><svg><use href="#i-clock"/></svg>3–5 min</span>
+                    </div>
+                    <div class="meal-option" data-option="whey">
+                        <div class="meal-option-title"><span>Opção com whey</span><span class="meal-option-suggested">✓ sugerida</span></div>
+                        <ul class="items">
+                            <li>170 g de iogurte natural (ou 200 ml de leite desnatado)</li>
+                            <li>40 g de aveia</li>
+                            <li>1 scoop de whey</li>
+                        </ul>
+                    </div>
+                    <div class="meal-option" data-option="econ">
+                        <div class="meal-option-title"><span>Econômica / mais saciedade</span><span class="meal-option-suggested">✓ sugerida</span></div>
+                        <ul class="items">
+                            <li>2 fatias de pão de forma</li>
+                            <li>100 g de frango desfiado ou 2 ovos cozidos</li>
+                        </ul>
+                    </div>
+                    <div class="meal-tip"><b>Frango desfiado rende muito:</b> cozinhe 500 g na pressão com temperos e
+                        desfie — dá para 5 lanches.</div>
+                    <button class="btn btn-block meal-button">Marcar como feita</button>
+                </article>
+
+                <!-- Jantar -->
+                <article class="card meal" data-meal="jantar">
+                    <div class="meal-header">
+                        <h3>Jantar</h3>
+                        <span class="meal-kcal num">~600 kcal</span>
+                    </div>
+                    <div class="meal-meta">
+                        <span class="tag"><svg><use href="#i-clock"/></svg>15–20 min</span>
+                    </div>
+                    <ul class="items">
+                        <li>180 g de frango (ou 4 ovos inteiros + 2 claras)</li>
+                        <li>150 g de batata-inglesa, mandioca ou arroz cozido</li>
+                        <li>Legumes refogados (abobrinha, cenoura, chuchu)</li>
+                    </ul>
+                    <div class="meal-tip"><b>Legumes da época custam menos.</b> Refogue uma panela grande e guarde na
+                        geladeira por até 3 dias.</div>
+                    <button class="btn btn-block meal-button">Marcar como feita</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Suplementos -->
+        <section class="tab" id="tab-supl">
+            <div class="section-title">
+                <h2>Suplementos</h2>
+                <p>Complementam a dieta — não substituem comida de verdade</p>
+            </div>
+
+            <div class="alert treino-only">
+                <svg><use href="#i-warn"/></svg>
+                <div><b>Hoje é dia de treino:</b> se for usar o termogênico, tome 30–45 min antes. Evite depois das ~16h
+                    para não atrapalhar o sono e some toda a cafeína do dia (café + termogênico).</div>
+            </div>
+
+            <div class="stack">
+                <!-- Creatina -->
+                <div class="card">
+                    <div class="supp-header">
+                        <div class="icon-box"><svg><use href="#i-bolt"/></svg></div>
+                        <div>
+                            <h3>Creatina</h3>
+                            <p class="small muted">3–5 g por dia · uso contínuo</p>
+                        </div>
+                    </div>
+                    <p>Tomar <b>todos os dias, inclusive nos dias de descanso</b>. Não precisa de fase de saturação nem
+                        de horário fixo: o importante é a constância.</p>
+                    <dl class="supp-details">
+                        <dt>Objetivo</dt><dd>Força, desempenho e retenção de água intramuscular</dd>
+                        <dt>Como</dt><dd>Com água, suco ou junto de qualquer refeição</dd>
+                        <dt>Atenção</dt><dd>O peso pode subir ~0,5–1 kg no início (água no músculo, não gordura)</dd>
+                    </dl>
+                </div>
+
+                <!-- Whey -->
+                <div class="card">
+                    <div class="supp-header">
+                        <div class="icon-box"><svg><use href="#i-shake"/></svg></div>
+                        <div>
+                            <h3>Whey Protein</h3>
+                            <p class="small muted">1 scoop · café da tarde</p>
+                        </div>
+                    </div>
+                    <p>Encaixado no café da tarde <b>por praticidade</b>. Ajuda a bater a proteína, mas a base continua
+                        sendo frango, ovos e carne.</p>
+                    <dl class="supp-details">
+                        <dt>Quando</dt><dd>No lanche da tarde, com iogurte/leite e aveia</dd>
+                        <dt>Sem whey?</dt><dd>2 fatias de pão + 100 g de frango desfiado, ou 2 ovos cozidos (Modo Econômico)</dd>
+                    </dl>
+                </div>
+
+                <!-- Termogênico -->
+                <div class="card">
+                    <div class="supp-header">
+                        <div class="icon-box icon-box-warn"><svg><use href="#i-flame"/></svg></div>
+                        <div>
+                            <h3>Termogênico</h3>
+                            <p class="small muted">Uso pontual · 30–45 min antes do treino/cardio</p>
+                        </div>
+                    </div>
+                    <p>Use apenas quando precisar de energia extra. Prefira <b>manhã ou início da tarde</b> para não
+                        prejudicar o sono.</p>
+                    <dl class="supp-details">
+                        <dt>Cafeína</dt><dd>Some o termogênico + café do dia; reduza o café nesses dias</dd>
+                        <dt>Evite</dt><dd>À noite, em jejum prolongado ou em dias de descanso</dd>
+                        <dt>Sono</dt><dd>Dormir mal atrapalha o cutting mais do que o termogênico ajuda</dd>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <!-- Equivalências e calculadora -->
+        <section class="tab" id="tab-ajustes">
+            <div class="section-title">
+                <h2>Equivalências & ajuste</h2>
+                <p>Troque alimentos sem sair da meta e ajuste as calorias a cada 2 semanas</p>
+            </div>
+
+            <div class="card">
+                <h3>Trocas rápidas de carboidrato</h3>
+                <p class="table-subtitle">Porções equivalentes a 150 g de arroz cozido (~45 g de carboidrato)</p>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr><th>Alimento</th><th>Porção</th><th>Carbo aprox.</th><th>Melhor uso</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Arroz cozido</td><td class="highlight">150 g</td><td class="num">~42 g</td><td>Almoço / jantar</td></tr>
+                            <tr><td>Batata-inglesa cozida</td><td class="highlight">200 g</td><td class="num">~35 g</td><td>Jantar (mais saciedade)</td></tr>
+                            <tr><td>Mandioca cozida</td><td class="highlight">120 g</td><td class="num">~40 g</td><td>Jantar</td></tr>
+                            <tr><td>Pão de forma</td><td class="highlight">4 fatias</td><td class="num">~45 g</td><td>Café / lanche</td></tr>
+                            <tr><td>Aveia em flocos</td><td class="highlight">60 g</td><td class="num">~40 g</td><td>Café / lanche</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 class="table-title-spaced">Trocas de proteína</h3>
+                <p class="table-subtitle">Equivalentes a 180 g de peito de frango grelhado (~55 g de proteína)</p>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr><th>Alimento</th><th>Porção</th><th>Observação</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Peito de frango</td><td class="highlight">180 g</td><td>Base mais barata</td></tr>
+                            <tr><td>Patinho / moída magra</td><td class="highlight">180 g</td><td>Um pouco mais de gordura</td></tr>
+                            <tr><td>Ovos</td><td class="highlight">4 inteiros + 2 claras</td><td>Mais gordura; ótimo no jantar</td></tr>
+                            <tr><td>Frango desfiado</td><td class="highlight">100 g</td><td>Metade da porção · lanche econômico</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Calculadora (static/calculadora.js) -->
+            <div class="card card-spaced">
+                <h3>Calculadora de ajuste calórico</h3>
+                <p class="table-subtitle">Pese-se em jejum, de manhã, e compare com 14 dias atrás.</p>
+                <div class="form">
+                    <div class="field">
+                        <label for="calcCurrent">Peso atual (kg)</label>
+                        <input id="calcCurrent" type="number" inputmode="decimal" step="0.1" placeholder="ex.: 86,4">
+                    </div>
+                    <div class="field">
+                        <label for="calcPast">Peso há 14 dias (kg)</label>
+                        <input id="calcPast" type="number" inputmode="decimal" step="0.1" placeholder="ex.: 88,0">
+                    </div>
+                    <div class="field field-full">
+                        <label for="calcKcal">Calorias atuais (kcal/dia)</label>
+                        <input id="calcKcal" type="number" inputmode="numeric" step="50" value="2200">
+                    </div>
+                    <div class="field field-full">
+                        <label>Status de fome / energia</label>
+                        <div class="segmented" id="calcStatus">
+                            <button data-status="baixa" aria-pressed="false">Baixa</button>
+                            <button data-status="normal" aria-pressed="true">Normal</button>
+                            <button data-status="alta" aria-pressed="false">Alta</button>
+                        </div>
+                        <p class="small dim">Baixa = cansaço / muita fome · Alta = disposto, fome sob controle</p>
+                    </div>
+                </div>
+                <div class="result" id="calcResult">
+                    <p class="muted small">Preencha os pesos para ver a recomendação.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lista de compras (static/compras.js) -->
+        <section class="tab" id="tab-compras">
+            <div class="section-title">
+                <h2>Lista de compras semanal</h2>
+                <p>Quantidades estimadas para 7 dias</p>
+            </div>
+
+            <div class="shop-bar">
+                <div class="toggle" id="shopMode">
+                    <button data-econ="0" aria-pressed="true">Com Whey</button>
+                    <button data-econ="1" aria-pressed="false">Econômico</button>
+                </div>
+                <div class="shop-counter num" id="shopCounter">0 / 0 itens</div>
+            </div>
+            <div class="progress shop-progress"><i id="shopBar"></i></div>
+
+            <!-- Para adicionar um item: copie um <label class="shop-item"> e troque o data-item (precisa ser único).
+                 Textos diferentes por modo: <span class="so-normal">...</span><span class="so-econ">...</span> -->
+
+            <!-- Proteínas -->
+            <div class="sector">
+                <h3><span>Proteínas</span><span class="sector-count num"></span></h3>
+                <label class="shop-item" data-item="frango">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Peito de frango</span><br>
+                        <span class="shop-qty"><span class="so-normal">~2,5 kg a 3 kg</span><span class="so-econ">~3 kg</span></span>
+                        <span class="shop-desc">· <span class="so-normal">Base para almoço/jantar e para desfiar</span><span class="so-econ">Almoço, jantar e frango desfiado do lanche</span></span>
+                    </span>
+                </label>
+                <label class="shop-item" data-item="ovos">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Ovos</span><br>
+                        <span class="shop-qty"><span class="so-normal">1 cartela (30 un.)</span><span class="so-econ">2 cartelas (60 un.)</span></span>
+                        <span class="shop-desc">· <span class="so-normal">Café da manhã + jantar ocasional</span><span class="so-econ">Ovos extras no lugar do whey / jantar</span></span>
+                    </span>
+                </label>
+                <label class="shop-item opcional-econ" data-item="iogurte">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Iogurte natural (170 g) ou leite desnatado</span><br>
+                        <span class="shop-qty">7 unidades / ~1,5 L</span>
+                        <span class="shop-desc">· <span class="so-normal">Base do lanche com whey</span><span class="so-econ">Dispensável se fizer o lanche com pão + frango</span></span>
+                    </span>
+                </label>
+                <label class="shop-item so-normal" data-item="whey">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Whey protein</span><br>
+                        <span class="shop-qty">~7 doses (~210 g)</span>
+                        <span class="shop-desc">· 1 scoop por dia no café da tarde</span>
+                    </span>
+                </label>
+            </div>
+
+            <!-- Carboidratos -->
+            <div class="sector">
+                <h3><span>Carboidratos</span><span class="sector-count num"></span></h3>
+                <label class="shop-item" data-item="arroz">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Arroz branco / parboilizado</span><br>
+                        <span class="shop-qty">1 pacote de 1 kg</span>
+                        <span class="shop-desc">· Sobra para a semana</span>
+                    </span>
+                </label>
+                <label class="shop-item" data-item="feijao">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Feijão</span><br>
+                        <span class="shop-qty">1 pacote de 1 kg</span>
+                        <span class="shop-desc">· Cozinhar e porcionar</span>
+                    </span>
+                </label>
+                <label class="shop-item" data-item="pao">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Pão de forma tradicional</span><br>
+                        <span class="shop-qty"><span class="so-normal">1 a 2 pacotes</span><span class="so-econ">2 pacotes</span></span>
+                        <span class="shop-desc">· <span class="so-normal">Café da manhã</span><span class="so-econ">Café da manhã + lanche econômico</span></span>
+                    </span>
+                </label>
+                <label class="shop-item" data-item="aveia">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Aveia em flocos</span><br>
+                        <span class="shop-qty">1 pacote de 500 g</span>
+                        <span class="shop-desc">· Lanche / substitui o pão no café</span>
+                    </span>
+                </label>
+                <label class="shop-item" data-item="batata">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Batata-inglesa ou mandioca</span><br>
+                        <span class="shop-qty">~1 kg a 1,5 kg</span>
+                        <span class="shop-desc">· Para variar no jantar</span>
+                    </span>
+                </label>
+            </div>
+
+            <!-- Frutas e legumes -->
+            <div class="sector">
+                <h3><span>Frutas e legumes</span><span class="sector-count num"></span></h3>
+                <label class="shop-item" data-item="banana">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Banana (prata ou nanica)</span><br>
+                        <span class="shop-qty">1 dúzia (~7–10 un.)</span>
+                        <span class="shop-desc">· Café da manhã</span>
+                    </span>
+                </label>
+                <label class="shop-item" data-item="legumes">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Legumes da época</span><br>
+                        <span class="shop-qty">~1,5 kg no total</span>
+                        <span class="shop-desc">· Cenoura, abobrinha, chuchu</span>
+                    </span>
+                </label>
+                <label class="shop-item" data-item="folhas">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Folhas para salada</span><br>
+                        <span class="shop-qty">1 a 2 unidades</span>
+                        <span class="shop-desc">· Alface ou repolho (repolho dura mais)</span>
+                    </span>
+                </label>
+            </div>
+
+            <!-- Despensa / temperos -->
+            <div class="sector">
+                <h3><span>Despensa / temperos</span><span class="sector-count num"></span></h3>
+                <label class="shop-item" data-item="cafe">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Café em pó</span><br>
+                        <span class="shop-qty">1 pacote</span>
+                        <span class="shop-desc">· Sem açúcar</span>
+                    </span>
+                </label>
+                <label class="shop-item" data-item="azeite">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Azeite</span><br>
+                        <span class="shop-qty">Pouco uso</span>
+                        <span class="shop-desc">· 5 ml por refeição</span>
+                    </span>
+                </label>
+                <label class="shop-item" data-item="basicos">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Sal, alho e cebola</span><br>
+                        <span class="shop-qty">Repor se faltar</span>
+                        <span class="shop-desc">· Base de todos os preparos</span>
+                    </span>
+                </label>
+                <label class="shop-item" data-item="temperos">
+                    <input type="checkbox">
+                    <span class="box"><svg><use href="#i-check"/></svg></span>
+                    <span>
+                        <span class="shop-name">Temperos secos e limão</span><br>
+                        <span class="shop-qty">Repor se faltar</span>
+                        <span class="shop-desc">· Páprica, orégano, limão — sabor sem calorias</span>
+                    </span>
+                </label>
+            </div>
+
+            <button class="btn btn-danger btn-block shop-reset" id="shopReset">Resetar lista da semana</button>
+        </section>
+
+        <!-- Treino (static/treino.js) -->
+        <section class="tab" id="tab-treino">
+            <div class="section-title">
+                <h2>Treino · PPL + Upper/Lower</h2>
+                <p>5 dias de musculação + 1 descanso ativo</p>
+            </div>
+
+            <div class="alert treino-only">
+                <svg><use href="#i-warn"/></svg>
+                <div><b>Termogênico:</b> 30–45 min antes de começar. Lembre da creatina hoje também.</div>
+            </div>
+
+            <!-- Seletor de dias: data-day liga o botão ao .day-panel de mesmo data-day -->
+            <div class="days">
+                <button data-day="d1"><b>Dia 1</b><span>Push</span></button>
+                <button data-day="d2"><b>Dia 2</b><span>Pull</span></button>
+                <button data-day="d3"><b>Dia 3</b><span>Legs</span></button>
+                <button data-day="d4"><b>Dia 4</b><span>Descanso ativo</span></button>
+                <button data-day="d5"><b>Dia 5</b><span>Upper</span></button>
+                <button data-day="d6"><b>Dia 6</b><span>Lower</span></button>
+            </div>
+
+            <div class="card">
+                <!-- Dia 1 — Push -->
+                <div class="day-panel" data-day="d1">
+                    <div class="day-header"><h3>Dia 1 — Push</h3><span class="day-count small muted num"></span></div>
+                    <div class="progress day-progress"><i></i></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Supino reto / inclinado</span><span class="exercise-sets">4×6–8</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Desenvolvimento</span><span class="exercise-sets">3×8–10</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Crucifixo / Peck deck</span><span class="exercise-sets">3×10–12</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Elevação lateral</span><span class="exercise-sets">4×12–15</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Tríceps</span><span class="exercise-sets">3×10–12</span></div>
+                </div>
+
+                <!-- Dia 2 — Pull -->
+                <div class="day-panel" data-day="d2">
+                    <div class="day-header"><h3>Dia 2 — Pull</h3><span class="day-count small muted num"></span></div>
+                    <div class="progress day-progress"><i></i></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Puxada alta</span><span class="exercise-sets">4×8–10</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Remada baixa / curvada</span><span class="exercise-sets">4×8–10</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Remada unilateral</span><span class="exercise-sets">3×10–12</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Face pull / Crucifixo inverso</span><span class="exercise-sets">3×12–15</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Rosca direta</span><span class="exercise-sets">3×10–12</span></div>
+                </div>
+
+                <!-- Dia 3 — Legs -->
+                <div class="day-panel" data-day="d3">
+                    <div class="day-header"><h3>Dia 3 — Legs</h3><span class="day-count small muted num"></span></div>
+                    <div class="progress day-progress"><i></i></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Agachamento / Leg press</span><span class="exercise-sets">4×8–10</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Flexora</span><span class="exercise-sets">4×10–12</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Extensora</span><span class="exercise-sets">3×12–15</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Panturrilha</span><span class="exercise-sets">4×12–15</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Prancha / Infra</span><span class="exercise-sets">3×</span></div>
+                </div>
+
+                <!-- Dia 4 — Descanso ativo -->
+                <div class="day-panel" data-day="d4">
+                    <div class="day-header"><h3>Dia 4 — Descanso ativo</h3><span class="day-count small muted num"></span></div>
+                    <div class="progress day-progress"><i></i></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Caminhada rápida (opcional)</span><span class="exercise-sets">30–40 min</span></div>
+                    <p class="small muted rest-note">Dia de recuperação: priorize sono, água e a creatina. Sem termogênico.</p>
+                </div>
+
+                <!-- Dia 5 — Upper -->
+                <div class="day-panel" data-day="d5">
+                    <div class="day-header"><h3>Dia 5 — Upper</h3><span class="day-count small muted num"></span></div>
+                    <div class="progress day-progress"><i></i></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Supino inclinado</span><span class="exercise-sets">3×8–10</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Puxada aberta / Barra fixa</span><span class="exercise-sets">3×8–10</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Remada máquina</span><span class="exercise-sets">3×10–12</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Elevação lateral</span><span class="exercise-sets">3×12–15</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Bi-set Bíceps + Tríceps</span><span class="exercise-sets">3×10–12</span></div>
+                </div>
+
+                <!-- Dia 6 — Lower -->
+                <div class="day-panel" data-day="d6">
+                    <div class="day-header"><h3>Dia 6 — Lower</h3><span class="day-count small muted num"></span></div>
+                    <div class="progress day-progress"><i></i></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Stiff / RDL</span><span class="exercise-sets">4×8–10</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Búlgaro / Afundo</span><span class="exercise-sets">3×10 cada</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Extensora / Leg press</span><span class="exercise-sets">3×12</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Panturrilha</span><span class="exercise-sets">4×15</span></div>
+                    <div class="exercise"><span class="box"><svg><use href="#i-check"/></svg></span><span class="exercise-name">Abdominal supra</span><span class="exercise-sets">3×15–20</span></div>
+                </div>
+
+                <button class="btn btn-block workout-done" id="workoutDone">Marcar treino de hoje como feito</button>
+            </div>
+
+            <!-- Cardio -->
+            <div class="card card-spaced">
+                <div class="cardio">
+                    <div class="icon-box"><svg><use href="#i-flame"/></svg></div>
+                    <div>
+                        <h3>Cardio</h3>
+                        <p class="small muted">20–30 min moderado após 3–4 treinos por semana (esteira inclinada, bike ou
+                            caminhada rápida). Deve dar para conversar com esforço.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>Valores estimados para orientação geral. Ajuste com acompanhamento de nutricionista/médico se necessário.</p>
+    </footer>
+
+    <!-- storage.js primeiro: os outros scripts usam settings, day, saveDay e setMode -->
+    <script src="static/storage.js"></script>
+    <script src="static/checklist.js"></script>
+    <script src="static/calculadora.js"></script>
+    <script src="static/compras.js"></script>
+    <script src="static/treino.js"></script>
+    <script src="static/scripts.js"></script>
+</body>
+
+</html>
