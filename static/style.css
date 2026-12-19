@@ -1,36 +1,55 @@
+/* Visual de menu tático militar: painéis escuros translúcidos sobre fundo
+   camuflado, linhas finas claras, textos em caixa alta condensados e
+   listas no estilo "linha de menu" (amostra à esquerda, valor à direita). */
 :root {
     /* Fundo e superfícies */
-    --background-color: #0F1115;
-    --card-background: #171A21;
-    --card-background-2: #1D212A;
-    --line-color: #272C37;
+    --background-color: #1A1B16;
+    --row-background: linear-gradient(90deg, rgba(118, 120, 104, 0.42), rgba(78, 80, 68, 0.3));
+    --line-color: rgba(214, 216, 196, 0.22);
+    --line-strong: rgba(226, 228, 210, 0.55);
 
     /* Textos */
-    --text-color: #E7E9EE;
-    --muted-color: #98A1B0;
-    --dim-color: #6B7384;
+    --text-color: #E4E5D8;
+    --muted-color: #A7A995;
+    --dim-color: #73766A;
 
-    /* Acento verde-esmeralda (metas, botões principais) */
-    --accent-color: #10B981;
-    --accent-soft: rgba(16, 185, 129, 0.14);
-    --accent-line: rgba(16, 185, 129, 0.35);
-    --accent-text-dark: #04140E;
+    /* Acento verde-oliva claro (metas, linha selecionada, botões principais) */
+    --accent-color: #B9C77E;
+    --accent-soft: rgba(185, 199, 126, 0.14);
+    --accent-line: rgba(185, 199, 126, 0.5);
+    --accent-text-dark: #15170E;
 
-    /* Âmbar para alertas (termogênico, avisos) */
-    --warn-color: #F59E0B;
-    --warn-soft: rgba(245, 158, 11, 0.12);
-    --warn-line: rgba(245, 158, 11, 0.35);
-    --warn-text: #FCD9A0;
+    /* Barra de "vida": cinza claro como nas barras de status */
+    --bar-color: #D8DAC6;
 
-    /* Vermelho só para ações destrutivas (resetar lista) */
-    --danger-soft: rgba(239, 68, 68, 0.12);
-    --danger-line: rgba(239, 68, 68, 0.35);
-    --danger-text: #FCA5A5;
+    /* Âmbar para alertas (termogênico, cronômetro) */
+    --warn-color: #E3A53C;
+    --warn-soft: rgba(227, 165, 60, 0.12);
+    --warn-line: rgba(227, 165, 60, 0.45);
+    --warn-text: #F0D4A0;
 
-    --radius: 14px;
+    /* Vermelho para valores negativos e ações destrutivas */
+    --danger-color: #E0533F;
+    --danger-soft: rgba(224, 83, 63, 0.12);
+    --danger-line: rgba(224, 83, 63, 0.45);
+    --danger-text: #F2A595;
+
+    /* Cantos retos, como nos menus */
+    --radius: 2px;
     /* Altura da navegação inferior no celular */
     --nav-height: 64px;
-    --font-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    /* Altura do header (o menu de abas gruda logo abaixo dele no computador) */
+    --header-height: 75px;
+
+    /* Imagens de fundo (pasta images/), por cima da camuflagem:
+       a principal fica no centro e a secundária no canto inferior direito.
+       Para trocar, mude o caminho aqui. Se o arquivo não existir, fica só a camuflagem. */
+    --background-emblem: url('../images/emblema-patch.jpg');
+    --background-emblem-2: url('../images/emblema-raposa.jpg');
+    --background-emblem-opacity: 0.16;
+
+    --font-title: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+    --font-base: "Barlow", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 }
 
 * {
@@ -38,34 +57,72 @@
     -webkit-tap-highlight-color: transparent;
 }
 
-html,
-body {
-    margin: 0;
+html {
     background-color: var(--background-color);
-    color: var(--text-color);
 }
 
 body {
-    font: 15px/1.5 var(--font-base);
+    margin: 0;
     min-height: 100vh;
+    color: var(--text-color);
+    font: 15px/1.5 var(--font-base);
     /* Espaço para a navegação fixa no rodapé (e a barra do iPhone) */
     padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 16px);
+
+    /* Camuflagem: manchas em tons de oliva + vinheta escura nas bordas.
+       Fica fixa (background-attachment) para o conteúdo "deslizar" por cima. */
+    background-color: var(--background-color);
+    background-attachment: fixed;
+
+    /* Cria um contexto de empilhamento: a imagem do ::before (z-index -1) fica
+       acima da camuflagem do body e abaixo do conteúdo */
+    position: relative;
+    z-index: 0;
+}
+
+/* Imagens de fundo: fixas e bem apagadas, para não atrapalhar a leitura.
+   mix-blend-mode: screen faz o fundo preto das imagens (.jpg) sumir,
+   sobrando só o desenho sobre a camuflagem. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        var(--background-emblem) center 45% / min(78vw, 560px) auto no-repeat,
+        var(--background-emblem-2) right -40px bottom 40px / min(42vw, 300px) auto no-repeat;
+    opacity: var(--background-emblem-opacity);
+    filter: grayscale(0.35);
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+/* No computador a navegação fica no topo: a raposa do canto sobe um pouco menos */
+@media (min-width: 900px) {
+    body::before {
+        background:
+            var(--background-emblem) center 55% / 560px auto no-repeat,
+            var(--background-emblem-2) right 4% bottom 4% / 320px auto no-repeat;
+    }
 }
 
 h1,
 h2,
 h3 {
     margin: 0;
-    line-height: 1.2;
+    line-height: 1.15;
+    font-family: var(--font-title);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 h2 {
-    font-size: 20px;
-    letter-spacing: -0.01em;
+    font-size: 22px;
 }
 
 h3 {
-    font-size: 16px;
+    font-size: 17px;
 }
 
 p {
@@ -108,17 +165,17 @@ header {
     position: sticky;
     top: 0;
     z-index: 20;
-    background-color: rgba(15, 17, 21, 0.92);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line-color);
+    background-color: rgba(10, 11, 8, 0.88);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line-strong);
 }
 
 /* Container do header */
 .container-header {
     max-width: 980px;
     margin: 0 auto;
-    padding: 12px 16px;
+    padding: 10px 16px;
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -126,28 +183,66 @@ header {
     justify-content: space-between;
 }
 
-/* Logo + título à esquerda */
+/* Nome + barra de "vida" do dia à esquerda */
 .brand {
     display: flex;
     align-items: center;
     gap: 10px;
+    min-width: 0;
 }
 
 .brand h1 {
-    font-size: 17px;
+    font-size: 19px;
+    letter-spacing: 0.1em;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
 }
 
 .brand-subtitle {
+    margin-top: 2px;
     font-size: 12px;
     color: var(--muted-color);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
 }
 
+/* Barra do progresso do dia (largura definida em static/checklist.js),
+   dividida em segmentos como uma barra de status */
+.stamina {
+    position: relative;
+    width: 190px;
+    max-width: 100%;
+    height: 7px;
+    margin-top: 5px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--line-color);
+}
+
+.stamina > i {
+    display: block;
+    width: 0;
+    height: 100%;
+    background-color: var(--bar-color);
+    transition: width 0.4s ease;
+}
+
+.stamina::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(25% - 2px), rgba(10, 11, 8, 0.9) calc(25% - 2px) 25%);
+    pointer-events: none;
+}
+
+/* Ícone quadrado, como a amostra de camuflagem */
 .logo {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background-color: var(--accent-soft);
-    border: 1px solid var(--accent-line);
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background-color: rgba(185, 199, 126, 0.1);
     display: grid;
     place-items: center;
     color: var(--accent-color);
@@ -156,28 +251,32 @@ header {
 /* Botões de modo (Econômico / Dia de Treino) à direita */
 .modes {
     display: flex;
-    gap: 8px;
+    gap: 6px;
 }
 
 .chip {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 7px 12px;
-    border-radius: 999px;
+    padding: 6px 10px;
+    border-radius: var(--radius);
     border: 1px solid var(--line-color);
-    background-color: var(--card-background);
-    font-size: 13px;
+    background-color: rgba(0, 0, 0, 0.35);
+    font-family: var(--font-title);
+    font-size: 14px;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     color: var(--muted-color);
     transition: 0.15s;
 }
 
+/* Quadradinho de status (aceso quando o modo está ligado) */
 .chip-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: var(--dim-color);
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--dim-color);
+    background-color: transparent;
 }
 
 .chip[aria-pressed="true"] {
@@ -187,8 +286,8 @@ header {
 }
 
 .chip[aria-pressed="true"] .chip-dot {
+    border-color: var(--accent-color);
     background-color: var(--accent-color);
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
 }
 
 /* "Dia de Treino" ligado fica âmbar, porque é um modo de alerta */
@@ -198,8 +297,8 @@ header {
 }
 
 .chip-warn[aria-pressed="true"] .chip-dot {
+    border-color: var(--warn-color);
     background-color: var(--warn-color);
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
 }
 /*End Header*/
 
@@ -211,42 +310,51 @@ nav.tabs {
     right: 0;
     bottom: 0;
     z-index: 30;
-    background-color: rgba(19, 22, 28, 0.97);
-    border-top: 1px solid var(--line-color);
+    background-color: rgba(10, 11, 8, 0.95);
+    border-top: 1px solid var(--line-strong);
     padding-bottom: env(safe-area-inset-bottom);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 .tabs-inner {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
+    gap: 2px;
     max-width: 980px;
     height: var(--nav-height);
     margin: 0 auto;
+    padding: 6px 4px;
 }
 
 nav.tabs button {
     background: none;
-    border: 0;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 2px;
     padding: 0 2px;
-    font-size: 11px;
+    font-family: var(--font-title);
+    font-size: 12px;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--dim-color);
 }
 
 nav.tabs button svg {
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
 }
 
+/* Aba atual: contorno claro, como a linha selecionada do menu */
 nav.tabs button[aria-selected="true"] {
-    color: var(--accent-color);
+    color: var(--text-color);
+    border-color: var(--line-strong);
+    background-color: rgba(255, 255, 240, 0.07);
 }
 
 /* No computador: vira abas no topo, logo abaixo do header */
@@ -257,35 +365,30 @@ nav.tabs button[aria-selected="true"] {
 
     nav.tabs {
         position: sticky;
-        top: 59px;
+        top: var(--header-height);
         bottom: auto;
         border-top: 0;
         border-bottom: 1px solid var(--line-color);
-        background-color: rgba(15, 17, 21, 0.92);
+        background-color: rgba(10, 11, 8, 0.85);
     }
 
     .tabs-inner {
         display: flex;
         gap: 4px;
         height: auto;
-        padding: 0 16px;
+        padding: 6px 16px;
     }
 
     nav.tabs button {
         flex-direction: row;
         gap: 8px;
-        padding: 12px 14px;
-        font-size: 14px;
-        border-bottom: 2px solid transparent;
+        padding: 7px 14px;
+        font-size: 15px;
     }
 
     nav.tabs button svg {
-        width: 18px;
-        height: 18px;
-    }
-
-    nav.tabs button[aria-selected="true"] {
-        border-bottom-color: var(--accent-color);
+        width: 17px;
+        height: 17px;
     }
 }
 /*End Navegação*/
@@ -300,7 +403,7 @@ main {
 /* Só a aba ativa aparece (static/scripts.js troca a classe .active) */
 section.tab {
     display: none;
-    animation: tab-fade 0.2s ease;
+    animation: tab-fade 0.25s ease;
 }
 
 section.tab.active {
@@ -308,13 +411,32 @@ section.tab.active {
 }
 
 @keyframes tab-fade {
-    from { opacity: 0; transform: translateY(4px); }
+    from { opacity: 0; transform: translateX(-6px); }
     to   { opacity: 1; transform: none; }
 }
 
-/* Título de cada aba */
+/* Título de cada aba: faixa com linhas em cima/embaixo e um retângulo à esquerda */
 .section-title {
-    margin: 6px 0 14px;
+    margin: 4px 0 14px;
+    padding: 8px 12px;
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.section-title h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-title h2::before {
+    content: "";
+    flex: none;
+    width: 24px;
+    height: 12px;
+    border: 1px solid var(--line-strong);
+    background-color: rgba(185, 199, 126, 0.35);
 }
 
 .section-title p {
@@ -324,7 +446,6 @@ section.tab.active {
 }
 
 .card {
-    background-color: var(--card-background);
     border: 1px solid var(--line-color);
     border-radius: var(--radius);
     padding: 16px;
@@ -358,10 +479,11 @@ section.tab.active {
     gap: 10px;
     align-items: flex-start;
     margin-bottom: 12px;
-    padding: 12px 14px;
-    border-radius: 12px;
+    padding: 10px 14px;
+    border-radius: var(--radius);
     border: 1px solid var(--warn-line);
-    background-color: var(--warn-soft);
+    border-left-width: 4px;
+    background-color: rgba(30, 22, 8, 0.85);
     color: var(--warn-text);
     font-size: 14px;
 }
@@ -376,12 +498,16 @@ section.tab.active {
 
 .alert b {
     color: var(--warn-color);
+    font-family: var(--font-title);
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .alert-ok {
     border-color: var(--accent-line);
-    background-color: var(--accent-soft);
-    color: #B5EBD6;
+    background-color: rgba(20, 26, 12, 0.85);
+    color: #D6DDB4;
 }
 
 .alert-ok svg,
@@ -389,15 +515,22 @@ section.tab.active {
     color: var(--accent-color);
 }
 
-/* Botões */
+/* Botões: retangulares, caixa alta */
 .btn {
     border: 1px solid var(--line-color);
-    background-color: var(--card-background);
-    border-radius: 10px;
-    padding: 8px 12px;
-    font-size: 14px;
-    font-weight: 650;
+    background-color: rgba(255, 255, 240, 0.06);
+    border-radius: var(--radius);
+    padding: 7px 12px;
+    font-family: var(--font-title);
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     transition: 0.15s;
+}
+
+.btn:hover {
+    border-color: var(--line-strong);
 }
 
 .btn:active {
@@ -422,7 +555,7 @@ section.tab.active {
 
 .btn-block {
     width: 100%;
-    padding: 12px;
+    padding: 11px;
 }
 
 .btn-group {
@@ -431,12 +564,12 @@ section.tab.active {
     gap: 6px;
 }
 
-/* Barra de progresso: a largura do <i> é definida pelo JS */
+/* Barra de progresso no estilo barra de status: a largura do <i> é definida pelo JS */
 .progress {
-    height: 10px;
-    border-radius: 999px;
-    background-color: var(--card-background-2);
+    position: relative;
+    height: 8px;
     border: 1px solid var(--line-color);
+    background-color: rgba(255, 255, 255, 0.06);
     overflow: hidden;
 }
 
@@ -444,22 +577,31 @@ section.tab.active {
     display: block;
     width: 0;
     height: 100%;
-    border-radius: 999px;
-    background-color: var(--accent-color);
+    background-color: var(--bar-color);
     transition: width 0.3s ease;
 }
 
-.progress-water > i {
-    background: linear-gradient(90deg, #0EA5E9, var(--accent-color));
+/* Marcas a cada 10% por cima da barra */
+.progress::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(10, 11, 8, 0.85) calc(10% - 1px) 10%);
+    pointer-events: none;
 }
 
-/* Caixinha de "feito" usada no checklist, na lista de compras e no treino */
+.progress-water > i {
+    background-color: #8FB3C2;
+}
+
+/* Caixinha de "feito": amostra quadrada, como a cor/textura de cada linha do menu */
 .box {
     flex: none;
-    width: 22px;
-    height: 22px;
-    border-radius: 7px;
-    border: 2px solid var(--dim-color);
+    width: 28px;
+    height: 20px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background-color: rgba(0, 0, 0, 0.35);
     display: grid;
     place-items: center;
     transition: 0.15s;
@@ -485,12 +627,14 @@ section.tab.active {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 3px 8px;
-    border-radius: 8px;
+    padding: 2px 8px;
+    border-radius: var(--radius);
     border: 1px solid var(--line-color);
-    background-color: var(--card-background-2);
+    background-color: rgba(0, 0, 0, 0.3);
     font-size: 12px;
     color: var(--muted-color);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 .tag svg {
@@ -501,10 +645,13 @@ section.tab.active {
 .badge {
     display: inline-block;
     margin-bottom: 8px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: var(--radius);
+    font-family: var(--font-title);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .badge-ok {
@@ -527,13 +674,13 @@ section.tab.active {
 
 .icon-box {
     flex: none;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius);
     display: grid;
     place-items: center;
-    background-color: var(--accent-soft);
-    border: 1px solid var(--accent-line);
+    background-color: rgba(185, 199, 126, 0.1);
+    border: 1px solid var(--line-strong);
     color: var(--accent-color);
 }
 
@@ -550,11 +697,11 @@ section.tab.active {
 /*End Layout geral*/
 
 /*Resumo*/
-/* Cards de metas: 2 colunas no celular (calorias ocupa a linha toda), 5 no computador */
+/* Metas: 2 colunas no celular (calorias ocupa a linha toda), 5 no computador */
 .kpis {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 12px;
 }
 
@@ -565,30 +712,30 @@ section.tab.active {
 }
 
 .kpi {
-    background-color: var(--card-background);
     border: 1px solid var(--line-color);
     border-radius: var(--radius);
-    padding: 14px;
+    padding: 12px 14px;
 }
 
 .kpi-label {
-    font-size: 12px;
+    font-family: var(--font-title);
+    font-size: 14px;
     font-weight: 600;
     color: var(--muted-color);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.08em;
 }
 
 .kpi-value {
-    margin-top: 4px;
-    font-size: 22px;
-    font-weight: 750;
-    letter-spacing: -0.02em;
+    margin-top: 2px;
+    font-family: var(--font-title);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.1;
 }
 
 .kpi-value small {
-    font-size: 13px;
-    font-weight: 600;
+    font-size: 15px;
     color: var(--muted-color);
 }
 
@@ -598,10 +745,11 @@ section.tab.active {
     color: var(--dim-color);
 }
 
+/* Calorias em destaque, com borda clara (como a linha selecionada) */
 .kpi-main {
     grid-column: 1 / -1;
-    border-color: var(--accent-line);
-    background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), var(--card-background) 60%);
+    border-color: var(--line-strong);
+    background: linear-gradient(90deg, rgba(185, 199, 126, 0.16), transparent 70%);
 }
 
 .kpi-main .kpi-value {
@@ -623,14 +771,15 @@ section.tab.active {
 }
 
 .progress-percent {
-    font-size: 26px;
-    font-weight: 750;
-    letter-spacing: -0.02em;
+    font-family: var(--font-title);
+    font-size: 32px;
+    font-weight: 600;
 }
 
+/* Linhas do checklist no estilo lista de menu */
 .checks {
     display: grid;
-    gap: 8px;
+    gap: 5px;
     margin-top: 14px;
 }
 
@@ -639,48 +788,59 @@ section.tab.active {
     align-items: center;
     gap: 12px;
     width: 100%;
-    padding: 12px;
+    padding: 8px 10px;
     text-align: left;
-    background-color: var(--card-background-2);
+    background: var(--row-background);
     border: 1px solid var(--line-color);
-    border-radius: 12px;
+    border-radius: var(--radius);
     transition: 0.15s;
 }
 
-.check .box {
-    width: 24px;
-    height: 24px;
-    border-radius: 8px;
+.check:hover {
+    border-color: var(--line-strong);
 }
 
 .check-text {
     flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    font-family: var(--font-title);
+    font-size: 17px;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
+/* Valor à direita (ex.: "~480 kcal"), como os "+20" do menu */
 .check-text span {
-    display: block;
+    font-family: var(--font-base);
     font-size: 12px;
     font-weight: 500;
     color: var(--muted-color);
+    text-transform: none;
+    letter-spacing: 0;
+    text-align: right;
 }
 
+/* Feito: linha escura com contorno claro, como o item selecionado */
 .check.done {
-    border-color: var(--accent-line);
-    background-color: var(--accent-soft);
+    background: rgba(8, 9, 6, 0.85);
+    border-color: var(--line-strong);
 }
 
 /* Água */
 .water {
     margin-top: 12px;
     padding: 12px;
-    border-radius: 12px;
-    background-color: var(--card-background-2);
+    border-radius: var(--radius);
     border: 1px solid var(--line-color);
 }
 
 .water-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
@@ -688,8 +848,9 @@ section.tab.active {
 }
 
 .water-amount {
-    font-size: 20px;
-    font-weight: 750;
+    font-family: var(--font-title);
+    font-size: 26px;
+    font-weight: 600;
 }
 
 .reset-day {
@@ -701,7 +862,7 @@ section.tab.active {
 
 /*Dieta*/
 .meal.done {
-    border-color: var(--accent-line);
+    border-color: var(--line-strong);
 }
 
 .meal-header {
@@ -709,15 +870,14 @@ section.tab.active {
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line-color);
 }
 
 .meal-kcal {
-    padding: 3px 9px;
-    border-radius: 999px;
-    border: 1px solid var(--accent-line);
-    background-color: var(--accent-soft);
-    font-size: 13px;
-    font-weight: 700;
+    font-family: var(--font-title);
+    font-size: 18px;
+    font-weight: 600;
     color: var(--accent-color);
     white-space: nowrap;
 }
@@ -729,7 +889,7 @@ section.tab.active {
     margin: 10px 0;
 }
 
-/* Lista de alimentos com bolinha verde */
+/* Lista de alimentos com marcador quadrado */
 .items {
     margin: 0;
     padding: 0;
@@ -751,7 +911,6 @@ section.tab.active {
     width: 6px;
     height: 6px;
     margin-top: 8px;
-    border-radius: 50%;
     background-color: var(--accent-color);
 }
 
@@ -760,9 +919,8 @@ section.tab.active {
     margin-top: 8px;
     padding: 10px 12px;
     border: 1px solid var(--line-color);
-    border-radius: 12px;
-    background-color: var(--card-background-2);
-    opacity: 0.55;
+    border-radius: var(--radius);
+    opacity: 0.5;
     transition: 0.15s;
 }
 
@@ -771,11 +929,12 @@ section.tab.active {
     justify-content: space-between;
     gap: 8px;
     margin-bottom: 6px;
-    font-size: 12px;
-    font-weight: 700;
+    font-family: var(--font-title);
+    font-size: 14px;
+    font-weight: 600;
     color: var(--muted-color);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
 }
 
 .meal-option-suggested {
@@ -785,8 +944,8 @@ section.tab.active {
 body:not(.modo-econ) .meal-option[data-option="whey"],
 body.modo-econ .meal-option[data-option="econ"] {
     opacity: 1;
-    border-color: var(--accent-line);
-    background-color: var(--accent-soft);
+    border-color: var(--line-strong);
+    background-color: rgba(0, 0, 0, 0.45);
 }
 
 body:not(.modo-econ) .meal-option[data-option="whey"] .meal-option-title,
@@ -814,13 +973,13 @@ body.modo-econ .meal-option[data-option="econ"] .meal-option-suggested {
     content: "⚠ ";
 }
 
+/* Dica: faixa escura com texto grande, como a legenda/descrição do menu */
 .meal-tip {
     margin-top: 12px;
     padding: 10px 12px;
-    border-left: 3px solid var(--accent-color);
-    border-radius: 0 10px 10px 0;
-    background-color: var(--card-background-2);
-    font-size: 13.5px;
+    border-top: 1px solid var(--line-color);
+    background-color: rgba(0, 0, 0, 0.5);
+    font-size: 14px;
     color: var(--muted-color);
 }
 
@@ -828,7 +987,7 @@ body.modo-econ .meal-option[data-option="econ"] .meal-option-suggested {
     color: var(--text-color);
 }
 
-/* Botão "Marcar como feita": verde até ser marcado */
+/* Botão "Marcar como feita": claro até ser marcado */
 .meal-button {
     margin-top: 12px;
     background-color: var(--accent-color);
@@ -837,8 +996,8 @@ body.modo-econ .meal-option[data-option="econ"] .meal-option-suggested {
 }
 
 .meal.done .meal-button {
-    background-color: var(--card-background);
-    border-color: var(--line-color);
+    background-color: transparent;
+    border-color: var(--line-strong);
     color: var(--text-color);
 }
 /*End Dieta*/
@@ -849,6 +1008,8 @@ body.modo-econ .meal-option[data-option="econ"] .meal-option-suggested {
     gap: 12px;
     align-items: center;
     margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line-color);
 }
 
 .supp-details {
@@ -860,7 +1021,11 @@ body.modo-econ .meal-option[data-option="econ"] .meal-option-suggested {
 }
 
 .supp-details dt {
+    font-family: var(--font-title);
+    font-weight: 600;
     color: var(--muted-color);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .supp-details dd {
@@ -874,39 +1039,42 @@ body.modo-econ .meal-option[data-option="econ"] .meal-option-suggested {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     border: 1px solid var(--line-color);
-    border-radius: 12px;
 }
 
 table {
     width: 100%;
     min-width: 480px;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0 3px;
     font-size: 14px;
 }
 
 th,
 td {
-    padding: 10px 12px;
+    padding: 8px 12px;
     text-align: left;
     white-space: nowrap;
-    border-bottom: 1px solid var(--line-color);
 }
 
 th {
-    font-size: 12px;
-    font-weight: 700;
+    font-family: var(--font-title);
+    font-size: 14px;
+    font-weight: 600;
     color: var(--muted-color);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    background-color: var(--card-background-2);
+    letter-spacing: 0.06em;
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
-tr:last-child td {
-    border-bottom: 0;
+/* Cada linha da tabela vira uma linha de menu */
+tbody tr {
+    background: var(--row-background);
 }
 
 td.highlight {
-    font-weight: 700;
+    font-family: var(--font-title);
+    font-size: 16px;
+    font-weight: 600;
     color: var(--accent-color);
 }
 
@@ -937,56 +1105,62 @@ td.highlight {
 }
 
 .field label {
-    font-size: 13px;
+    font-family: var(--font-title);
+    font-size: 14px;
     font-weight: 600;
     color: var(--muted-color);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 /* font-size 16px evita o zoom automático do iPhone ao focar o campo */
 .field input {
     width: 100%;
-    padding: 11px 12px;
+    padding: 10px 12px;
     font-size: 16px;
-    background-color: var(--card-background-2);
+    background-color: rgba(0, 0, 0, 0.45);
     border: 1px solid var(--line-color);
-    border-radius: 10px;
+    border-radius: var(--radius);
     outline: none;
 }
 
 .field input:focus {
-    border-color: var(--accent-color);
+    border-color: var(--line-strong);
 }
 
 /* Botões Baixa / Normal / Alta */
 .segmented {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+    gap: 4px;
 }
 
 .segmented button {
-    padding: 10px 6px;
-    font-size: 14px;
-    font-weight: 650;
+    padding: 9px 6px;
+    font-family: var(--font-title);
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--muted-color);
-    background-color: var(--card-background-2);
+    background: var(--row-background);
     border: 1px solid var(--line-color);
-    border-radius: 10px;
+    border-radius: var(--radius);
 }
 
 .segmented button[aria-pressed="true"] {
     color: var(--text-color);
-    border-color: var(--accent-color);
-    background-color: var(--accent-soft);
+    border-color: var(--line-strong);
+    background: rgba(8, 9, 6, 0.85);
 }
 
 /* Resultado (montado em static/calculadora.js) */
 .result {
     margin-top: 14px;
     padding: 14px;
-    border-radius: 12px;
-    border: 1px solid var(--line-color);
-    background-color: var(--card-background-2);
+    border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+    background-color: rgba(0, 0, 0, 0.5);
 }
 
 .result-grid {
@@ -997,17 +1171,19 @@ td.highlight {
 }
 
 .result-label {
-    font-size: 12px;
-    font-weight: 700;
+    font-family: var(--font-title);
+    font-size: 14px;
+    font-weight: 600;
     color: var(--muted-color);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
 }
 
 .result-value {
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: var(--font-title);
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.1;
 }
 
 .result-value-accent {
@@ -1033,34 +1209,41 @@ td.highlight {
     margin-bottom: 12px;
 }
 
-/* Alternador Com Whey / Econômico (é o mesmo Modo Econômico do header) */
+/* Alternador Com Whey / Econômico (é o mesmo Modo Econômico do header),
+   no estilo das setas ◀ ▶ de troca de página do menu */
 .toggle {
     display: inline-grid;
     grid-template-columns: 1fr 1fr;
+    gap: 3px;
     padding: 3px;
     border: 1px solid var(--line-color);
-    border-radius: 12px;
-    background-color: var(--card-background);
+    border-radius: var(--radius);
+    background-color: rgba(0, 0, 0, 0.45);
 }
 
 .toggle button {
-    border: 0;
+    border: 1px solid transparent;
     background: none;
-    padding: 8px 12px;
-    border-radius: 9px;
-    font-size: 13px;
-    font-weight: 650;
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    font-family: var(--font-title);
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--muted-color);
 }
 
 .toggle button[aria-pressed="true"] {
-    background-color: var(--accent-color);
-    color: var(--accent-text-dark);
+    border-color: var(--line-strong);
+    background-color: rgba(255, 255, 240, 0.1);
+    color: var(--text-color);
 }
 
 .shop-counter {
-    font-size: 15px;
-    font-weight: 750;
+    font-family: var(--font-title);
+    font-size: 20px;
+    font-weight: 600;
 }
 
 .shop-progress {
@@ -1068,30 +1251,37 @@ td.highlight {
 }
 
 .sector {
-    margin-top: 14px;
+    margin-top: 16px;
 }
 
 .sector h3 {
     display: flex;
     justify-content: space-between;
-    margin: 0 0 8px 2px;
-    font-size: 13px;
+    margin: 0 0 6px;
+    padding: 4px 10px;
+    border-top: 1px solid var(--line-color);
+    border-bottom: 1px solid var(--line-color);
+    background-color: rgba(0, 0, 0, 0.45);
+    font-size: 15px;
     color: var(--muted-color);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
 }
 
+/* Itens no estilo linha de menu */
 .shop-item {
     display: flex;
     gap: 12px;
     align-items: flex-start;
-    margin-bottom: 6px;
-    padding: 12px;
-    background-color: var(--card-background);
+    margin-bottom: 4px;
+    padding: 9px 10px;
+    background: var(--row-background);
     border: 1px solid var(--line-color);
-    border-radius: 12px;
+    border-radius: var(--radius);
     cursor: pointer;
     user-select: none;
+}
+
+.shop-item:hover {
+    border-color: var(--line-strong);
 }
 
 /* O checkbox real fica escondido; a .box desenha o visual */
@@ -1106,12 +1296,16 @@ td.highlight {
 }
 
 .shop-name {
-    font-weight: 650;
+    font-family: var(--font-title);
+    font-size: 17px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .shop-qty {
     font-size: 13px;
-    font-weight: 650;
+    font-weight: 600;
     color: var(--accent-color);
 }
 
@@ -1121,7 +1315,8 @@ td.highlight {
 }
 
 .shop-item.done {
-    opacity: 0.55;
+    background: rgba(8, 9, 6, 0.85);
+    opacity: 0.6;
 }
 
 .shop-item.done .shop-name {
@@ -1132,11 +1327,9 @@ td.highlight {
 .modo-econ .opcional-econ .shop-name::after {
     content: "opcional";
     margin-left: 8px;
-    padding: 1px 6px;
+    padding: 0 6px;
     border: 1px solid var(--warn-line);
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 12px;
     color: var(--warn-color);
     vertical-align: 2px;
 }
@@ -1147,10 +1340,10 @@ td.highlight {
 /*End Compras*/
 
 /*Treino*/
-/* Seletor de dias: rola na horizontal no celular, sem barra visível */
+/* Seletor de treinos: rola na horizontal no celular, sem barra visível */
 .days {
     display: flex;
-    gap: 6px;
+    gap: 4px;
     overflow-x: auto;
     margin-bottom: 12px;
     padding-bottom: 4px;
@@ -1164,16 +1357,20 @@ td.highlight {
 .days button {
     flex: none;
     min-width: 92px;
-    padding: 8px 12px;
+    padding: 6px 12px;
     text-align: left;
     border: 1px solid var(--line-color);
-    border-radius: 12px;
-    background-color: var(--card-background);
+    border-radius: var(--radius);
+    background: var(--row-background);
 }
 
 .days button b {
     display: block;
-    font-size: 13px;
+    font-family: var(--font-title);
+    font-size: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 .days button span {
@@ -1182,15 +1379,15 @@ td.highlight {
 }
 
 .days button[aria-pressed="true"] {
-    border-color: var(--accent-color);
-    background-color: var(--accent-soft);
+    border-color: var(--line-strong);
+    background: rgba(8, 9, 6, 0.9);
 }
 
 .days button[aria-pressed="true"] span {
     color: var(--accent-color);
 }
 
-/* Só o dia selecionado aparece (static/treino.js troca a classe .active) */
+/* Só o treino selecionado aparece (static/treino.js troca a classe .active) */
 .day-panel {
     display: none;
 }
@@ -1236,7 +1433,12 @@ td.highlight {
 
 .exercise-name {
     display: block;
+    font-family: var(--font-title);
+    font-size: 17px;
     font-weight: 600;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
 }
 
 .exercise-details {
@@ -1245,21 +1447,22 @@ td.highlight {
     color: var(--muted-color);
 }
 
-/* Exercícios combinados (bi-set): bloco com borda verde e letras A/B */
+/* Exercícios combinados (bi-set): bloco com borda clara e letras A/B */
 .combo {
     margin: 10px 0;
     padding: 4px 0 0 12px;
-    border-left: 3px solid var(--accent-line);
+    border-left: 2px solid var(--line-strong);
     border-bottom: 1px solid var(--line-color);
 }
 
 .combo-title {
     padding-top: 4px;
-    font-size: 11.5px;
-    font-weight: 700;
+    font-family: var(--font-title);
+    font-size: 13px;
+    font-weight: 600;
     color: var(--muted-color);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.06em;
 }
 
 .combo-letter {
@@ -1268,20 +1471,18 @@ td.highlight {
     width: 20px;
     height: 20px;
     margin-right: 8px;
-    border-radius: 50%;
-    background-color: var(--accent-color);
-    color: var(--accent-text-dark);
-    font-size: 11px;
-    font-weight: 800;
+    border: 1px solid var(--line-strong);
+    background-color: rgba(185, 199, 126, 0.25);
+    color: var(--text-color);
+    font-size: 13px;
     vertical-align: 1px;
 }
 
+/* Séries à direita, como os valores "+20" do menu */
 .exercise-sets {
-    padding: 3px 9px;
-    border-radius: 8px;
-    background-color: var(--accent-soft);
-    font-size: 13px;
-    font-weight: 700;
+    font-family: var(--font-title);
+    font-size: 18px;
+    font-weight: 600;
     color: var(--accent-color);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -1289,17 +1490,21 @@ td.highlight {
 
 .exercise.done .exercise-name,
 .exercise.done .exercise-details {
-    opacity: 0.6;
+    opacity: 0.55;
 }
 
-/* Campos de peso por série (criados em static/pesos.js) */
-/* Ocupa uma linha inteira do .exercise (flex-wrap), recuada até o nome */
+.exercise.done .exercise-name {
+    text-decoration: line-through;
+}
+
+/* Campos de peso por série (criados em static/pesos.js).
+   Ocupa uma linha inteira do .exercise (flex-wrap), recuada até o nome */
 .weights {
     flex-basis: 100%;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 6px;
-    margin-left: 34px;
+    margin-left: 40px;
     margin-top: -4px;
     cursor: default;
 }
@@ -1312,8 +1517,9 @@ td.highlight {
 }
 
 .weight-field span {
-    font-size: 11px;
-    font-weight: 700;
+    font-family: var(--font-title);
+    font-size: 13px;
+    font-weight: 600;
     color: var(--dim-color);
 }
 
@@ -1321,18 +1527,18 @@ td.highlight {
 .weight-field input {
     width: 100%;
     min-width: 0;
-    padding: 6px 4px;
+    padding: 5px 4px;
     font-size: 16px;
     text-align: center;
-    background-color: var(--card-background-2);
+    background-color: rgba(0, 0, 0, 0.5);
     border: 1px solid var(--line-color);
-    border-radius: 8px;
+    border-radius: var(--radius);
     outline: none;
     user-select: text;
 }
 
 .weight-field input:focus {
-    border-color: var(--accent-color);
+    border-color: var(--line-strong);
 }
 
 /* Placeholder (carga da ficha) mais apagado que o valor digitado */
@@ -1350,11 +1556,6 @@ td.highlight {
     display: none;
 }
 
-.exercise.done .exercise-name {
-    color: var(--muted-color);
-    text-decoration: line-through;
-}
-
 .rest-note {
     margin-top: 10px;
 }
@@ -1369,24 +1570,26 @@ td.highlight {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     margin-bottom: 12px;
 }
 
 .rest-shortcuts .btn {
-    padding: 6px 12px;
-    font-size: 13px;
+    padding: 4px 12px;
+    font-size: 14px;
 }
 
 /* Botão "⏱ 40s" de cada exercício, abaixo de carga/descanso */
 .rest-button {
     margin-top: 6px;
-    padding: 3px 10px;
+    padding: 1px 9px;
     border: 1px solid var(--warn-line);
-    border-radius: 999px;
+    border-radius: var(--radius);
     background-color: var(--warn-soft);
-    font-size: 12px;
-    font-weight: 700;
+    font-family: var(--font-title);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     color: var(--warn-color);
 }
 
@@ -1403,11 +1606,12 @@ td.highlight {
     z-index: 40;
     max-width: 520px;
     margin: 0 auto;
-    padding: 12px 14px;
+    padding: 10px 14px;
     border: 1px solid var(--warn-line);
+    border-left-width: 4px;
     border-radius: var(--radius);
-    background-color: #1F1A12;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    background-color: rgba(22, 17, 8, 0.96);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
 }
 
 .rest-timer[hidden] {
@@ -1427,15 +1631,19 @@ td.highlight {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 13px;
+    font-family: var(--font-title);
+    font-size: 15px;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
     color: var(--warn-text);
 }
 
 .rest-timer-time {
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-family: var(--font-title);
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1;
     color: var(--warn-color);
 }
 
@@ -1451,10 +1659,10 @@ td.highlight {
     margin-top: 10px;
 }
 
-/* Terminou: fica verde e pulsa para chamar atenção */
+/* Terminou: fica verde-oliva e pulsa para chamar atenção */
 .rest-timer.finished {
     border-color: var(--accent-line);
-    background-color: #102219;
+    background-color: rgba(16, 20, 9, 0.96);
     animation: timer-pulse 1s ease-in-out 3;
 }
 

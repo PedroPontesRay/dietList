@@ -15,6 +15,7 @@
     const progressText = document.getElementById('progressText');
     const progressPercent = document.getElementById('progressPercent');
     const progressBar = document.getElementById('progressBar');
+    const headerBar = document.getElementById('headerBar'); // barra de status no header
     const waterAmount = document.getElementById('waterAmount');
     const waterBar = document.getElementById('waterBar');
 
@@ -51,6 +52,7 @@
         const percent = Math.round(done / goals.length * 100);
         progressPercent.textContent = percent + '%';
         progressBar.style.width = percent + '%';
+        headerBar.style.width = percent + '%';
         progressText.textContent = done + ' de ' + goals.length + ' metas concluídas';
 
         const liters = (day.water / 1000).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
